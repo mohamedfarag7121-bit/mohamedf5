@@ -3,1362 +3,1993 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المعالجة المحاسبية لعمليات قسم المقاصة - تعلم تفاعلي</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>المعالجة المحاسبية لعمليات قسم المقاصة - معهد السويس لنظم المعلومات الإدارية</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--primary:#4F46E5;--primary-dark:#3730A3;--primary-light:#EEF2FF;--secondary:#7C3AED;--secondary-light:#F5F3FF;--accent:#3B82F6;--success:#10B981;--danger:#EF4444;--warning:#F59E0B;--text:#1E293B;--text-light:#64748B;--bg:#F8FAFC;--bg-card:#FFFFFF;--border:#E2E8F0;--shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.06);--shadow-lg:0 10px 40px rgba(0,0,0,0.12);--radius:12px;--radius-lg:20px;--font:'Cairo','Segoe UI',Tahoma,sans-serif}
+:root {
+  --primary: #4a6cf7;
+  --primary-dark: #3b5de7;
+  --primary-light: #e8edff;
+  --secondary: #7c3aed;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #1e293b;
+  --text-light: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--text);direction:rtl;min-height:100vh;overflow-x:hidden}
-#app{display:flex;min-height:100vh}
-.app-header{position:fixed;top:0;left:0;right:0;height:64px;background:var(--bg-card);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;z-index:1000;box-shadow:var(--shadow)}
-.header-content{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1400px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
-.logo-icon{font-size:1.6rem}
-.logo-text{font-size:1.2rem;font-weight:700;color:var(--primary)}
-.header-left{display:flex;align-items:center;gap:14px;font-size:0.9rem}
-.header-student{color:var(--text);font-weight:600}
-.header-xp{color:var(--warning);font-weight:600}
-.header-level{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;padding:4px 14px;border-radius:20px;font-size:0.8rem;font-weight:600}
-.sidebar{position:fixed;top:64px;right:0;bottom:0;width:260px;background:var(--bg-card);border-left:1px solid var(--border);transform:translateX(100%);transition:transform 0.3s ease;z-index:999;display:flex;flex-direction:column}
-.sidebar.open{transform:translateX(0)}
-.sidebar-header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--border)}
-.sidebar-title{font-weight:700;font-size:1rem;color:var(--text)}
-.sidebar-menu{list-style:none;padding:12px 0;flex:1}
-.sidebar-menu li a{display:flex;align-items:center;gap:12px;padding:14px 20px;color:var(--text-light);text-decoration:none;font-size:0.95rem;transition:all 0.2s;border-right:3px solid transparent}
-.sidebar-menu li a:hover,.sidebar-menu li a.active{background:var(--primary-light);color:var(--primary);border-right-color:var(--primary)}
-.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);font-size:0.75rem;color:var(--text-light);display:flex;justify-content:space-between}
-.main-content{flex:1;margin-top:64px;margin-right:0;padding:24px;max-width:1100px;width:100%;transition:margin-right 0.3s}
-@media(min-width:992px){.sidebar{transform:translateX(0);position:fixed}.main-content{margin-right:260px}.sidebar .sidebar-close{display:none}}
-.screen{display:none;animation:fadeIn 0.4s ease}
-.screen.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.page-header{margin-bottom:28px;text-align:center}
-.page-header h2{font-size:1.6rem;font-weight:700;color:var(--text);margin-bottom:6px}
-.page-header p{color:var(--text-light);font-size:0.95rem}
-.icon-header{text-align:center;font-size:3rem;margin-bottom:8px}
-.info-text{color:var(--text-light);font-size:0.95rem;line-height:1.8;margin:12px 0}
-.card{background:var(--bg-card);border-radius:var(--radius-lg);padding:28px 32px;box-shadow:var(--shadow-lg);margin-bottom:20px;border:1px solid var(--border)}
-.btn-primary,.btn-secondary,.btn-success,.btn-certificate,.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 28px;border:none;border-radius:var(--radius);font-family:var(--font);font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.25s;text-decoration:none}
-.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(79,70,229,0.35)}
-.btn-secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
-.btn-secondary:hover{background:var(--border)}
-.btn-success{background:linear-gradient(135deg,var(--success),#059669);color:white}
-.btn-success:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(16,185,129,0.35)}
-.btn-certificate{background:linear-gradient(135deg,#F59E0B,#D97706);color:white}
-.btn-certificate:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,158,11,0.35)}
-.btn-danger{background:linear-gradient(135deg,var(--danger),#DC2626);color:white}
-.btn-danger:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(239,68,68,0.35)}
-.btn-lg{padding:16px 40px;font-size:1.1rem;border-radius:var(--radius-lg)}
-.btn-sm{padding:8px 16px;font-size:0.85rem}
-.btn-icon{background:none;border:none;font-size:1.3rem;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
-.btn-icon:hover{background:var(--bg)}
-.btn-back{background:none;border:none;font-family:var(--font);font-size:0.95rem;color:var(--primary);cursor:pointer;padding:8px 0;margin-bottom:16px;font-weight:600}
-.btn-back:hover{color:var(--primary-dark)}
-button:disabled{opacity:0.5;cursor:not-allowed;transform:none!important}
-.input-group{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.input-group label{font-weight:600;font-size:0.95rem;color:var(--text)}
-.input-group input,.input-group select,.input-group textarea{padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:0.95rem;text-align:right;transition:border-color 0.3s}
-.input-group input:focus,.input-group select:focus,.input-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,0.1)}
-.input-group input.error{border-color:var(--danger);animation:shake 0.3s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-textarea{resize:vertical;min-height:80px}
-.welcome-hero{text-align:center;padding:32px 0 20px}
-.hero-icon{font-size:4rem;margin-bottom:12px}
-.welcome-hero h1{font-size:2rem;font-weight:800;color:var(--text);margin-bottom:8px}
-.hero-subtitle{color:var(--text-light);font-size:1.1rem;margin-bottom:20px}
-.hero-features{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:24px}
-.hero-features span{background:var(--primary-light);color:var(--primary);padding:8px 18px;border-radius:20px;font-size:0.9rem;font-weight:600}
-.welcome-card{max-width:480px;margin:0 auto;text-align:center}
-.welcome-stats{display:flex;justify-content:center;gap:40px;margin-top:32px}
-.stat-item{text-align:center}
-.stat-value{display:block;font-size:1.8rem;font-weight:800;color:var(--primary)}
-.stat-label{color:var(--text-light);font-size:0.85rem}
-.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.lesson-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:24px;border:1px solid var(--border);cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
-.lesson-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
-.lesson-card .lesson-num{position:absolute;top:12px;left:12px;width:32px;height:32px;background:var(--primary-light);color:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem}
-.lesson-card .lesson-icon{font-size:2.2rem;margin-bottom:10px}
-.lesson-card h3{font-size:1.05rem;font-weight:700;margin-bottom:6px;color:var(--text)}
-.lesson-card p{font-size:0.85rem;color:var(--text-light);line-height:1.5}
-.lesson-card .lesson-status{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:600}
-.lesson-card .status-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.status-dot.completed{background:var(--success)}
-.status-dot.in-progress{background:var(--warning)}
-.status-dot.locked{background:var(--border)}
-.lesson-card.completed{border-color:var(--success)}
-.lesson-card.locked{opacity:0.6;cursor:not-allowed}
-.lesson-content{background:var(--bg-card);border-radius:var(--radius-lg);padding:32px;border:1px solid var(--border)}
-.lesson-content h2{font-size:1.4rem;font-weight:700;margin-bottom:20px;color:var(--text)}
-.lesson-section{margin-bottom:28px}
-.lesson-section h3{font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:12px;padding-right:14px;border-right:3px solid var(--primary)}
-.lesson-section p,.lesson-section li{font-size:0.95rem;line-height:1.8;color:var(--text);margin-bottom:8px}
-.lesson-section ul,.lesson-section ol{padding-right:24px}
-.lesson-section .highlight{background:var(--primary-light);padding:16px 20px;border-radius:var(--radius);margin:12px 0;border-right:4px solid var(--primary)}
-.lesson-section .highlight strong{color:var(--primary)}
-.lesson-section .example{background:var(--secondary-light);padding:16px 20px;border-radius:var(--radius);margin:12px 0;border-right:4px solid var(--secondary)}
-.lesson-section .example strong{color:var(--secondary)}
-.lesson-section .warning-box{background:#FEF3C7;padding:16px 20px;border-radius:var(--radius);margin:12px 0;border-right:4px solid var(--warning)}
-.lesson-section .rule-box{background:#ECFDF5;padding:16px 20px;border-radius:var(--radius);margin:12px 0;border-right:4px solid var(--success)}
-.quick-questions{margin-top:24px}
-.quick-q{padding:14px;margin-bottom:10px;border-radius:var(--radius);background:var(--bg);border:1px solid var(--border)}
-.quick-q p{font-weight:600;margin-bottom:8px}
-.quick-q .q-answers{display:flex;flex-wrap:wrap;gap:8px}
-.quick-q .q-answers button{padding:8px 20px;border-radius:20px;border:2px solid var(--border);background:white;cursor:pointer;font-family:var(--font);font-size:0.85rem;transition:all 0.2s}
-.quick-q .q-answers button:hover{border-color:var(--primary)}
-.quick-q .q-answers button.selected{background:var(--primary);color:white;border-color:var(--primary)}
-.quick-q .q-answers button.correct{background:var(--success);color:white;border-color:var(--success)}
-.quick-q .q-answers button.wrong{background:var(--danger);color:white;border-color:var(--danger)}
-.quick-q .q-feedback{margin-top:8px;font-size:0.85rem;font-weight:600;display:none}
-.quick-q .q-feedback.show{display:block}
-.q-feedback.correct{color:var(--success)}
-.q-feedback.wrong{color:var(--danger)}
-.lesson-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
-.lesson-actions button{flex:1;min-width:140px}
-.progress-bar{width:100%;height:8px;background:var(--border);border-radius:4px;margin:16px 0;overflow:hidden}
-.progress{height:100%;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:4px;transition:width 0.4s ease}
-.answers{display:flex;flex-direction:column;gap:10px}
-.answer-option{padding:14px 18px;border:2px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:all 0.25s;display:flex;align-items:center;gap:14px;font-size:0.95rem}
-.answer-option:hover:not(.disabled){border-color:var(--primary);background:var(--primary-light)}
-.answer-option.selected{border-color:var(--primary);background:var(--primary-light)}
-.answer-option.correct-review{border-color:var(--success);background:#ECFDF5}
-.answer-option.wrong-review{border-color:var(--danger);background:#FEF2F2}
-.answer-option.disabled{cursor:default;opacity:0.85}
-.answer-letter{width:34px;height:34px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-light);flex-shrink:0}
-.answer-option.selected .answer-letter{background:var(--primary);color:white}
-.answer-option.correct-review .answer-letter{background:var(--success);color:white}
-.answer-option.wrong-review .answer-letter{background:var(--danger);color:white}
-.answer-text{flex:1}
-.type-badge{text-align:center;margin-bottom:16px}
-.type-badge span{display:inline-block;padding:4px 16px;border-radius:20px;font-size:0.8rem;font-weight:600}
-.type-badge .mcq{background:var(--primary-light);color:var(--primary)}
-.type-badge .tf{background:var(--secondary-light);color:var(--secondary)}
-.quiz-header{display:flex;justify-content:space-between;align-items:center;font-size:0.9rem;margin-bottom:8px}
-.quiz-header span{font-weight:600}
-#test-timer{color:var(--primary);font-size:1.1rem}
-#test-counter{color:var(--text-light)}
-.nav-buttons{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:20px;flex-wrap:wrap}
-.nav-buttons button{min-width:120px}
-.nav-buttons .counter{font-weight:700;color:var(--text-light);font-size:0.9rem}
-.results-card{text-align:center}
-.result-label{font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:12px}
-.result-circle{width:160px;height:160px;border-radius:50%;margin:12px auto 16px;display:flex;align-items:center;justify-content:center;transition:background 0.5s}
-.result-circle.pass{background:linear-gradient(135deg,var(--success),#059669)}
-.result-circle.fail{background:linear-gradient(135deg,var(--danger),#DC2626)}
-#result-percentage{color:white;font-size:2.8rem;font-weight:700}
-#result-pass-badge{margin:8px 0}
-.result-details p{font-size:0.95rem;margin:6px 0;color:var(--text-light)}
-.result-details span{font-weight:700;color:var(--text)}
-.skills-review{margin:16px 0}
-.skills-review h4{font-size:0.95rem;color:var(--danger);margin-bottom:8px}
-.skills-review .skill-item{display:inline-block;padding:4px 14px;margin:4px;background:#FEF2F2;color:var(--danger);border-radius:20px;font-size:0.8rem;font-weight:600}
-.result-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center}
-.result-actions button{flex:1;min-width:160px}
-#review-container{text-align:right;margin-top:16px}
-.review-item{padding:16px;margin-bottom:12px;border-radius:var(--radius);border-right:4px solid var(--border);background:var(--bg)}
-.review-item.correct{border-right-color:var(--success)}
-.review-item.wrong{border-right-color:var(--danger)}
-.review-item .q-meta{font-size:0.8rem;color:var(--text-light);margin-bottom:6px}
-.review-item .q-text{font-weight:600;margin-bottom:6px}
-.review-item .q-your{font-size:0.85rem}
-.review-item .q-correct{font-size:0.85rem;color:var(--success);font-weight:600}
-.review-item .q-wrong-text{color:var(--danger)}
-.certificate-wrapper{max-width:700px;margin:0 auto}
-.certificate{background:var(--bg-card);border:4px double var(--primary);border-radius:var(--radius-lg);padding:40px 32px;text-align:center;position:relative;background-image:radial-gradient(circle at 10% 20%,rgba(79,70,229,0.03) 0%,transparent 50%),radial-gradient(circle at 90% 80%,rgba(124,58,237,0.03) 0%,transparent 50%)}
-.cert-icon{font-size:3.5rem;margin-bottom:8px}
-.cert-header h1{font-size:2rem;color:var(--primary);font-weight:800;margin-bottom:4px}
-.cert-subtitle{color:var(--text-light);font-size:0.95rem;margin-bottom:20px}
-.cert-body{margin:20px 0}
-.cert-line{font-size:1rem;color:var(--text-light)}
-.cert-name{font-size:2rem;color:var(--secondary);margin:12px 0;font-weight:700}
-.cert-percentage{font-size:2.8rem;font-weight:800;color:var(--success);margin:8px 0}
-.cert-level-badge{margin:8px 0}
-.cert-level-badge span{display:inline-block;padding:6px 24px;border-radius:20px;font-weight:700;font-size:0.9rem}
-.cert-details{display:flex;justify-content:center;gap:24px;margin:10px 0;font-size:0.85rem;color:var(--text-light);flex-wrap:wrap}
-.cert-details strong{color:var(--text)}
-.cert-footer{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:20px;border-top:2px solid var(--border)}
-.cert-stamp{font-size:3rem}
-.cert-signature p{font-size:0.85rem;color:var(--text-light);margin:2px 0}
-.cert-signature p:first-child{font-weight:700;color:var(--text)}
-.cert-seal{font-size:2.5rem;color:var(--success)}
-.cert-actions{display:flex;gap:12px;margin-top:16px;justify-content:center;flex-wrap:wrap}
-.cert-actions button{min-width:150px}
-.leaderboard-item{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--border);transition:background 0.2s}
-.leaderboard-item:last-child{border-bottom:none}
-.leaderboard-item:hover{background:var(--bg)}
-.leaderboard-item .rank{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.9rem}
-.leaderboard-item .rank.gold{background:#FEF3C7;color:#D97706}
-.leaderboard-item .rank.silver{background:#F1F5F9;color:#64748B}
-.leaderboard-item .rank.bronze{background:#FEF2F2;color:#DC2626}
-.leaderboard-item .rank.normal{background:var(--bg);color:var(--text-light)}
-.leaderboard-item .lb-name{flex:1;font-weight:600}
-.leaderboard-item .lb-level{font-size:0.8rem;padding:3px 12px;border-radius:12px;background:var(--primary-light);color:var(--primary);font-weight:600}
-.leaderboard-item .lb-xp{font-weight:700;color:var(--warning)}
-.cert-item{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
-.cert-item:last-child{border-bottom:none}
-.cert-item .cert-info{flex:1}
-.cert-item .cert-info h4{font-size:0.95rem;margin-bottom:4px}
-.cert-item .cert-info p{font-size:0.8rem;color:var(--text-light);margin:0;text-align:right}
-.admin-tabs{display:flex;gap:4px;margin-bottom:20px;overflow-x:auto;flex-wrap:wrap}
-.admin-tab{padding:10px 20px;border:none;background:var(--bg);font-family:var(--font);font-size:0.9rem;font-weight:600;cursor:pointer;border-radius:var(--radius);transition:all 0.2s;white-space:nowrap}
-.admin-tab:hover{background:var(--primary-light);color:var(--primary)}
-.admin-tab.active{background:var(--primary);color:white}
-.admin-panel{display:none}
-.admin-panel.active{display:block}
-.admin-table-wrap{overflow-x:auto}
-.admin-table{width:100%;border-collapse:collapse;font-size:0.85rem}
-.admin-table th{background:var(--bg);padding:12px 14px;text-align:right;font-weight:700;border-bottom:2px solid var(--border)}
-.admin-table td{padding:10px 14px;border-bottom:1px solid var(--border)}
-.admin-table tr:hover td{background:var(--bg)}
-.admin-table .badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:0.75rem;font-weight:600}
-.admin-table .badge.good{background:#ECFDF5;color:var(--success)}
-.admin-table .badge.bad{background:#FEF2F2;color:var(--danger)}
-.admin-table .badge.warn{background:#FEF3C7;color:var(--warning)}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.admin-actions button{min-width:120px}
-.admin-form{max-width:600px}
-.admin-form .form-row{display:flex;gap:12px;flex-wrap:wrap}
-.admin-form .form-row .input-group{flex:1;min-width:180px}
-.toast{position:fixed;bottom:24px;right:50%;transform:translateX(50%);padding:14px 28px;border-radius:var(--radius);background:var(--text);color:white;font-weight:600;font-size:0.9rem;z-index:9999;opacity:0;transition:all 0.4s;pointer-events:none;font-family:var(--font);white-space:nowrap}
-.toast.show{opacity:1;transform:translateX(50%) translateY(-8px)}
-.toast.success{background:var(--success)}
-.toast.error{background:var(--danger)}
-.toast.info{background:var(--primary)}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:998;display:none;backdrop-filter:blur(4px)}
-.overlay.show{display:block}
-.d-lg-none{display:none}
-@media(max-width:991px){.d-lg-none{display:inline-flex}}
-@media(max-width:768px){.main-content{padding:16px}.card{padding:20px}.welcome-hero h1{font-size:1.5rem}.lesson-grid{grid-template-columns:1fr}.hero-features span{font-size:0.8rem;padding:6px 14px}.welcome-stats{gap:20px}.result-actions{flex-direction:column}.result-actions button{min-width:unset}.certificate{padding:24px 16px}.cert-details{flex-direction:column;gap:4px}.nav-buttons{flex-direction:column}.nav-buttons button{width:100%}.admin-tabs{flex-wrap:nowrap;overflow-x:auto}.admin-tab{font-size:0.8rem;padding:8px 14px}.lesson-actions{flex-direction:column}.lesson-actions button{width:100%}}
-@media(max-width:480px){.header-left .header-student,.header-left .header-xp,.header-left .header-level{display:none}.welcome-hero h1{font-size:1.2rem}.hero-icon{font-size:3rem}.card{padding:16px;border-radius:16px}.result-circle{width:120px;height:120px}#result-percentage{font-size:2rem}.cert-name{font-size:1.4rem}}
+body{
+  font-family:'Segoe UI','Tahoma','Arial',sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;
+  padding-bottom:80px;
+}
+.header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff;padding:12px 20px;position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 10px rgba(0,0,0,0.15);display:none;
+}
+.header .container{
+  max-width:1200px;margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.header .logo{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:18px}
+.header .logo span{font-size:14px}
+.header-info{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.header-info > span{display:flex;align-items:center;gap:5px;font-size:14px;background:rgba(255,255,255,0.15);padding:5px 12px;border-radius:20px}
+.page{display:none;max-width:1200px;margin:0 auto;padding:20px}
+.page.active{display:block}
+.toast-container{
+  position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:9999;
+  display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;
+}
+.toast{
+  background:var(--card);border-radius:var(--radius-sm);padding:12px 24px;
+  box-shadow:var(--shadow-lg);border-left:4px solid var(--primary);
+  font-size:14px;animation:slideDown 0.3s ease;pointer-events:auto;max-width:90vw;
+  display:flex;align-items:center;gap:8px;
+}
+.toast.success{border-left-color:var(--success)}
+.toast.error{border-left-color:var(--danger)}
+.toast.warning{border-left-color:var(--warning)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;
+  justify-content:center;align-items:center;padding:20px;
+}
+.modal-overlay.show{display:flex}
+.modal{
+  background:var(--card);border-radius:var(--radius);max-width:600px;width:100%;
+  max-height:80vh;overflow-y:auto;padding:30px;box-shadow:var(--shadow-lg);animation:slideDown 0.3s ease;
+}
+.modal h3{margin-bottom:15px;font-size:20px}
+.modal .form-group{margin-bottom:15px}
+.modal .form-group label{display:block;margin-bottom:5px;font-weight:600;font-size:14px}
+.modal .form-control{width:100%;padding:10px 14px;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:inherit}
+.modal .form-control:focus{outline:none;border-color:var(--primary)}
+.modal .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border:none;
+  border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;
+  transition:all 0.2s;font-family:inherit;text-decoration:none;justify-content:center;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-success{background:var(--success);color:#fff}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-warning{background:var(--warning);color:#fff}
+.btn-secondary{background:var(--text-light);color:#fff}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-sm{padding:6px 14px;font-size:13px}
+.btn-lg{padding:14px 28px;font-size:16px}
+.btn-block{width:100%;display:flex}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;margin-bottom:5px;font-weight:600;font-size:14px;color:var(--text)}
+.form-control{
+  width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius-sm);
+  font-size:15px;font-family:inherit;transition:border-color 0.2s;background:var(--card);
+}
+.form-control:focus{outline:none;border-color:var(--primary)}
+.form-control-lg{padding:14px 18px;font-size:17px}
+select.form-control{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat left 12px center;padding-left:36px}
+.card{
+  background:var(--card);border-radius:var(--radius);padding:24px;
+  box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px;
+}
+.card-hover:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);transition:all 0.2s}
+.text-center{text-align:center}
+.text-success{color:var(--success)}
+.text-danger{color:var(--danger)}
+.text-warning{color:var(--warning)}
+.text-muted{color:var(--text-light)}
+.mt-10{margin-top:10px}
+.mt-20{margin-top:20px}
+.mb-10{margin-bottom:10px}
+.mb-20{margin-bottom:20px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.flex-center{display:flex;align-items:center;justify-content:center}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.gap-10{gap:10px}
+.gap-5{gap:5px}
+.flex-wrap{flex-wrap:wrap}
+.welcome-card{
+  max-width:520px;margin:40px auto;padding:40px 30px;border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow-lg);border:1px solid var(--border);text-align:center;
+}
+.welcome-logo{font-size:48px;margin-bottom:15px}
+.welcome-card h1{font-size:24px;margin-bottom:8px;color:var(--primary)}
+.inst-name{font-size:14px;color:var(--text-light);margin-bottom:15px}
+.welcome-card .subtitle{font-size:14px;color:var(--text-light);margin-bottom:25px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.lesson-card{
+  display:flex;align-items:center;gap:15px;padding:18px 20px;cursor:pointer;
+  background:var(--card);border-radius:var(--radius);border:1px solid var(--border);
+  box-shadow:var(--shadow);transition:all 0.2s;margin-bottom:12px;
+}
+.lesson-card:hover{box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.lesson-card .lesson-num{
+  width:44px;height:44px;border-radius:50%;background:var(--primary-light);
+  color:var(--primary);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:18px;flex-shrink:0;
+}
+.lesson-card .lesson-info{flex:1}
+.lesson-card .lesson-info h3{font-size:16px;margin-bottom:2px}
+.lesson-card .lesson-info p{font-size:13px;color:var(--text-light)}
+.lesson-card .lesson-status{font-size:22px}
+.detail-header{text-align:center;margin-bottom:24px}
+.detail-header h2{font-size:24px;color:var(--primary);margin-bottom:5px}
+.tabs{
+  display:flex;gap:4px;margin-bottom:20px;border-bottom:2px solid var(--border);
+  overflow-x:auto;padding-bottom:2px;
+}
+.tab-btn{
+  padding:10px 20px;border:none;background:transparent;cursor:pointer;
+  font-size:14px;font-weight:600;color:var(--text-light);border-bottom:3px solid transparent;
+  margin-bottom:-2px;transition:all 0.2s;white-space:nowrap;font-family:inherit;
+}
+.tab-btn:hover{color:var(--primary)}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.content-block{margin-bottom:20px}
+.content-block h4{font-size:16px;margin-bottom:10px;color:var(--secondary);display:flex;align-items:center;gap:8px}
+.content-block ul{padding-right:20px}
+.content-block ul li{margin-bottom:6px;font-size:14px}
+.content-block p{font-size:14px;line-height:1.8;margin-bottom:8px}
+.example-box{
+  background:var(--primary-light);padding:16px;border-radius:var(--radius-sm);
+  margin-bottom:12px;border-right:4px solid var(--primary);
+}
+.example-box .s-title{font-weight:700;margin-bottom:5px;font-size:14px}
+.example-box p{font-size:13px;line-height:1.8}
+.rule-box{
+  background:#fff7ed;padding:16px;border-radius:var(--radius-sm);
+  margin-bottom:12px;border-right:4px solid var(--warning);
+}
+.rule-box .r-title{font-weight:700;margin-bottom:5px;font-size:14px;color:var(--warning)}
+.rule-box p{font-size:13px;line-height:1.8}
+.training-header{text-align:center;margin-bottom:20px}
+.training-header h2{font-size:22px;color:var(--primary)}
+.training-header .progress-text{font-size:14px;color:var(--text-light)}
+.question-card{
+  background:var(--card);border-radius:var(--radius);padding:24px;
+  box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px;
+}
+.question-card .q-number{font-size:14px;color:var(--text-light);margin-bottom:10px}
+.question-card .q-text{font-size:16px;font-weight:600;margin-bottom:16px;line-height:1.7}
+.question-card .q-type{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;margin-bottom:10px}
+.q-type.mcq{background:#dbeafe;color:#2563eb}
+.q-type.tf{background:#fce7f3;color:#db2777}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid var(--border);
+  border-radius:var(--radius-sm);cursor:pointer;transition:all 0.2s;font-size:14px;
+}
+.option:hover{border-color:var(--primary);background:var(--primary-light)}
+.option.selected{border-color:var(--primary);background:var(--primary-light)}
+.option.correct{border-color:var(--success);background:#ecfdf5}
+.option.wrong{border-color:var(--danger);background:#fef2f2}
+.option .radio-circle{
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;
+}
+.option.selected .radio-circle{border-color:var(--primary);background:var(--primary)}
+.option.selected .radio-circle::after{content:'✓';color:#fff;font-size:12px}
+.progress-bar{
+  width:100%;height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:10px 0;
+}
+.progress-bar .progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));
+  border-radius:4px;transition:width 0.3s ease;
+}
+.test-timer{
+  font-size:20px;font-weight:700;color:var(--primary);text-align:center;padding:10px;
+  background:var(--card);border-radius:var(--radius-sm);box-shadow:var(--shadow);margin-bottom:16px;
+}
+.test-timer.warning{color:var(--danger);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.result-card{text-align:center;padding:30px}
+.result-card .score-circle{
+  width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;margin:0 auto 15px;font-weight:700;
+}
+.score-circle.pass{background:#ecfdf5;color:var(--success);border:4px solid var(--success)}
+.score-circle.fail{background:#fef2f2;color:var(--danger);border:4px solid var(--danger)}
+.score-circle .score-num{font-size:36px;line-height:1}
+.score-circle .score-label{font-size:14px}
+.result-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.result-stat{background:var(--primary-light);padding:15px;border-radius:var(--radius-sm);text-align:center}
+.result-stat .stat-num{font-size:24px;font-weight:700;color:var(--primary)}
+.result-stat .stat-label{font-size:12px;color:var(--text-light)}
+.certificate-page{max-width:800px;margin:0 auto}
+.certificate{
+  background:var(--card);border:3px solid var(--primary);padding:40px;
+  border-radius:var(--radius);text-align:center;position:relative;
+}
+.certificate::before{
+  content:'';position:absolute;inset:8px;border:2px solid var(--primary-light);
+  border-radius:8px;pointer-events:none;
+}
+.certificate .cert-inner{position:relative;z-index:1}
+.certificate .cert-header{font-size:14px;color:var(--text-light);margin-bottom:10px}
+.certificate h1{font-size:28px;color:var(--primary);margin-bottom:5px}
+.certificate .cert-institution{font-size:16px;color:var(--secondary);margin-bottom:20px}
+.certificate .cert-student{font-size:32px;font-weight:700;margin:20px 0;color:var(--text)}
+.certificate .cert-text{font-size:16px;color:var(--text-light);margin-bottom:20px}
+.certificate .cert-grade{font-size:24px;font-weight:700;padding:10px 30px;display:inline-block;border-radius:var(--radius-sm);margin-bottom:20px}
+.cert-grade.excellent{background:#ecfdf5;color:var(--success)}
+.cert-grade.verygood{background:#dbeafe;color:#2563eb}
+.cert-grade.good{background:#fff7ed;color:var(--warning)}
+.certificate .cert-details{display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px;margin-top:20px;font-size:14px;color:var(--text-light)}
+.achievement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:10px}
+.achievement-badge{
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;
+  border-radius:var(--radius-sm);font-size:10px;text-align:center;
+}
+.achievement-badge.unlocked{background:var(--primary-light)}
+.achievement-badge.locked{background:var(--border);opacity:0.5}
+.achievement-badge .ach-icon{font-size:24px}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600}
+.badge-primary{background:var(--primary-light);color:var(--primary)}
+.badge-success{background:#ecfdf5;color:var(--success)}
+.badge-warning{background:#fff7ed;color:var(--warning)}
+.badge-danger{background:#fef2f2;color:var(--danger)}
+.xp-bar{width:100%;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.xp-bar .xp-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--warning));border-radius:3px;transition:width 0.3s}
+.level-badge{display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.level-badge.mubtadi{background:#fef3c7;color:#d97706}
+.level-badge.mutaelem{background:#dbeafe;color:#2563eb}
+.level-badge.mutaqadim{background:#ede9fe;color:#7c3aed}
+.level-badge.muhtarif{background:#ecfdf5;color:#059669}
+.admin-sidebar{
+  background:var(--card);border-radius:var(--radius);padding:16px;
+  border:1px solid var(--border);margin-bottom:20px;
+}
+.admin-sidebar .admin-nav{display:flex;gap:8px;flex-wrap:wrap}
+.admin-nav .nav-btn{
+  padding:8px 16px;border:2px solid var(--border);border-radius:var(--radius-sm);
+  background:transparent;cursor:pointer;font-size:13px;font-weight:600;
+  transition:all 0.2s;white-space:nowrap;font-family:inherit;
+}
+.admin-nav .nav-btn:hover{border-color:var(--primary);color:var(--primary)}
+.admin-nav .nav-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--card);padding:16px;border-radius:var(--radius-sm);border:1px solid var(--border);text-align:center}
+.stat-card .stat-icon{font-size:28px;margin-bottom:5px}
+.stat-card .stat-value{font-size:22px;font-weight:700;color:var(--primary)}
+.stat-card .stat-label{font-size:12px;color:var(--text-light)}
+.data-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
+.data-table th,.data-table td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--border)}
+.data-table th{background:var(--primary-light);color:var(--primary);font-weight:700}
+.data-table tr:hover{background:#f8fafc}
+.data-table .actions{display:flex;gap:5px;justify-content:center}
+.login-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;
+  display:none;justify-content:center;align-items:center;
+}
+.login-overlay.show{display:flex}
+.login-card{background:var(--card);padding:40px;border-radius:var(--radius);max-width:400px;width:90%;box-shadow:var(--shadow-lg);text-align:center}
+.login-card h2{margin-bottom:20px;color:var(--primary)}
+.leaderboard-list{max-width:600px;margin:0 auto}
+.lb-item{
+  display:flex;align-items:center;gap:15px;padding:14px 18px;
+  background:var(--card);border-radius:var(--radius-sm);margin-bottom:8px;
+  border:1px solid var(--border);transition:all 0.2s;
+}
+.lb-item:first-child{border-color:var(--accent);background:#fffbeb}
+.lb-item:nth-child(2){border-color:#94a3b8;background:#f8fafc}
+.lb-item:nth-child(3){border-color:#d4a574;background:#fff7ed}
+.lb-rank{
+  width:36px;height:36px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;
+}
+.lb-rank.gold{background:#fbbf24;color:#92400e}
+.lb-rank.silver{background:#cbd5e1;color:#475569}
+.lb-rank.bronze{background:#d4a574;color:#7c4a2e}
+.lb-rank.normal{background:var(--primary-light);color:var(--primary)}
+.lb-info{flex:1}
+.lb-info .lb-name{font-size:15px;font-weight:600}
+.lb-info .lb-xp{font-size:12px;color:var(--text-light)}
+.lb-score{font-size:20px;font-weight:700;color:var(--primary)}
+.row{display:flex;gap:20px;flex-wrap:wrap}
+.col-3{flex:1;min-width:250px}
+.col-4{flex:2;min-width:300px}
+@media(max-width:768px){
+  .header .logo span{display:none}
+  .header-info > span{font-size:12px;padding:4px 10px}
+  .welcome-card{padding:25px 20px;margin:20px 10px}
+  .welcome-card h1{font-size:20px}
+  .certificate{padding:20px}
+  .certificate h1{font-size:22px}
+  .certificate .cert-student{font-size:24px}
+  .card{padding:16px}
+  .tabs{overflow-x:auto;flex-wrap:nowrap}
+  .tab-btn{padding:8px 14px;font-size:13px}
+  .admin-nav{overflow-x:auto;flex-wrap:nowrap}
+  .result-details{grid-template-columns:repeat(2,1fr)}
+  .admin-stats{grid-template-columns:repeat(2,1fr)}
+  .lb-item{padding:10px 14px}
+}
+@media print{
+  body *{visibility:hidden}
+  .certificate-page,.certificate-page *{visibility:visible}
+  .certificate-page{position:absolute;inset:0;padding:0}
+  .certificate{border:3px solid #000;margin:0;box-shadow:none}
+  .header,.toast-container,.modal-overlay{display:none!important}
+}
+.empty-state{text-align:center;padding:40px;color:var(--text-light)}
+.empty-state .empty-icon{font-size:48px;margin-bottom:10px}
 </style>
 </head>
 <body>
-<div id="app">
-<header class="app-header">
-<div class="header-content">
-<div class="logo"><span class="logo-icon">&#x1F3E6;</span><span class="logo-text">أكاديمية المحاسبة</span></div>
-<div class="header-left">
-<span id="header-student" class="header-student" style="display:none;"></span>
-<span id="header-xp" class="header-xp" style="display:none;">&#x2B50; XP: 0</span>
-<span id="header-level" class="header-level" style="display:none;"></span>
-<button id="header-admin-btn" class="btn-icon" title="لوحة الإدارة">&#x2699;</button>
-<button id="header-menu-btn" class="btn-icon d-lg-none" title="القائمة">&#x2630;</button>
+
+<div class="toast-container" id="toast-container"></div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-content"></div>
 </div>
+
+<div class="login-overlay" id="admin-login-overlay">
+  <div class="login-card">
+    <div style="font-size:48px;margin-bottom:10px">🔑</div>
+    <h2>دخول الإدارة</h2>
+    <div class="form-group">
+      <label>اسم المستخدم</label>
+      <input type="text" class="form-control" id="admin-username" value="admin" placeholder="admin">
+    </div>
+    <div class="form-group">
+      <label>كلمة المرور</label>
+      <input type="password" class="form-control" id="admin-password" placeholder="••••••••" onkeypress="if(event.key==='Enter')adminLogin()">
+    </div>
+    <button class="btn btn-primary btn-block btn-lg" onclick="adminLogin()">دخول</button>
+    <p style="margin-top:12px;font-size:13px;color:var(--text-light)">كلمة المرور الافتراضية: admin1234</p>
+  </div>
 </div>
+
+<header class="header" id="app-header">
+  <div class="container">
+    <div class="logo" onclick="navigate('lessons')">
+      <span>🏛️</span><span>معهد السويس لنظم المعلومات الإدارية</span>
+    </div>
+    <div class="header-info">
+      <span>👤 <span id="header-name"></span></span>
+      <span>⭐ <span id="header-xp">0</span> XP</span>
+      <span id="header-level"></span>
+    </div>
+  </div>
 </header>
-<nav id="sidebar" class="sidebar">
-<div class="sidebar-header"><span class="sidebar-title">القائمة الرئيسية</span><button id="sidebar-close" class="btn-icon sidebar-close">&times;</button></div>
-<ul class="sidebar-menu">
-<li><a href="#" data-screen="welcome"><span>&#x1F3E0;</span> الرئيسية</a></li>
-<li><a href="#" data-screen="lessons"><span>&#x1F4DA;</span> الدروس</a></li>
-<li><a href="#" data-screen="test"><span>&#x270F;</span> الاختبار النهائي</a></li>
-<li><a href="#" data-screen="leaderboard"><span>&#x1F3C6;</span> لوحة المتصدرين</a></li>
-<li><a href="#" data-screen="certificates"><span>&#x1F3C5;</span> شهاداتي</a></li>
-<li><a href="#" data-screen="admin"><span>&#x2699;</span> لوحة الإدارة</a></li>
-</ul>
-<div class="sidebar-footer"><span>أكاديمية المحاسبة</span><span>v1.0</span></div>
-</nav>
-<main id="main-content" class="main-content">
-<section id="screen-welcome" class="screen active">
-<div class="welcome-hero">
-<div class="hero-icon">&#x1F3E6;</div>
-<h1>مرحباً بك في أكاديمية المحاسبة</h1>
-<p class="hero-subtitle">دورة تفاعلية: المعالجة المحاسبية لعمليات قسم المقاصة</p>
-<div class="hero-features">
-<span>&#x1F4DA; 5 دروس</span>
-<span>&#x270F; تدريبات واختبارات</span>
-<span>&#x1F3C6; شهادات رقمية</span>
-<span>&#x2B50; نقاط خبرة ومستويات</span>
+
+<div class="page active" id="welcome">
+  <div class="welcome-card">
+    <div class="welcome-logo">🏛️</div>
+    <h1>المعالجة المحاسبية لعمليات قسم المقاصة</h1>
+    <div class="inst-name">🏛️ معهد السويس لنظم المعلومات الإدارية</div>
+    <p class="subtitle">📖 الفصل الخامس - تعلم قيود اليومية للمقاصة خطوة بخطوة</p>
+    <div class="form-group">
+      <label>👤 اسم الطالب</label>
+      <input type="text" class="form-control form-control-lg" id="student-name-input" placeholder="أدخل اسمك الثلاثي" onkeypress="if(event.key==='Enter')startLearning()">
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" onclick="startLearning()">▶️ ابدأ التعلّم</button>
+    <div style="margin-top:25px;padding-top:20px;border-top:1px solid var(--border)">
+      <button class="btn btn-outline btn-sm btn-block" onclick="showAdminLogin()" style="font-size:13px">⚙️ لوحة الإدارة</button>
+    </div>
+  </div>
 </div>
+
+<div class="page" id="lessons">
+  <div class="flex-between flex-wrap gap-10" style="margin-bottom:16px">
+    <h2>📚 الدروس</h2>
+    <div class="flex-center gap-10 flex-wrap">
+      <button class="btn btn-outline btn-sm" onclick="navigate('leaderboard')">🏆 لوحة الشرف</button>
+      <button class="btn btn-outline btn-sm" onclick="showAdminLogin()">⚙️ الإدارة</button>
+    </div>
+  </div>
+  <div id="lessons-list"></div>
 </div>
-<div class="card welcome-card">
-<div class="input-group">
-<label for="student-name-input">اسم الطالب</label>
-<input type="text" id="student-name-input" placeholder="أدخل اسمك الثلاثي" maxlength="50">
+
+<div class="page" id="lesson-detail">
+  <button class="btn btn-outline btn-sm mb-10" onclick="navigate('lessons')">← العودة للدروس</button>
+  <div class="detail-header" id="lesson-detail-header"></div>
+  <div class="tabs" id="detail-tabs"></div>
+  <div id="detail-content"></div>
 </div>
-<button id="btn-start-learning" class="btn-primary btn-lg">ابدأ التعلّم &#x1F680;</button>
+
+<div class="page" id="training-page">
+  <button class="btn btn-outline btn-sm mb-10" onclick="navigate('lessons')">← العودة للدروس</button>
+  <div class="training-header">
+    <h2>📝 التدريب</h2>
+    <p class="progress-text" id="training-progress"></p>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="training-progress-bar" style="width:0%"></div></div>
+  <div id="training-content"></div>
 </div>
-<div class="welcome-stats">
-<div class="stat-item"><span class="stat-value" id="stat-students">0</span><span class="stat-label">طالب</span></div>
-<div class="stat-item"><span class="stat-value">5</span><span class="stat-label">دروس</span></div>
-<div class="stat-item"><span class="stat-value" id="stat-certificates">0</span><span class="stat-label">شهادة</span></div>
+
+<div class="page" id="test-page">
+  <div class="flex-between flex-wrap gap-10 mb-10">
+    <button class="btn btn-outline btn-sm" onclick="confirmExitTest()">← خروج</button>
+    <div class="test-timer" id="test-timer">⏱️ 45:00</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="test-progress-bar" style="width:0%"></div></div>
+  <div id="test-content"></div>
 </div>
-</section>
-<section id="screen-lessons" class="screen">
-<div class="page-header"><h2>&#x1F4DA; قائمة الدروس</h2><p>اختر درساً للبدء في التعلم</p></div>
-<div id="lesson-cards" class="lesson-grid"></div>
-</section>
-<section id="screen-lesson" class="screen">
-<button id="btn-back-lessons" class="btn-back">&larr; العودة للدروس</button>
-<div id="lesson-content"></div>
-</section>
-<section id="screen-training" class="screen">
-<div class="page-header"><h2>&#x270F; تدريب: <span id="training-title"></span></h2><p>أجب عن الأسئلة التالية للتدرب على الدرس</p></div>
-<div class="progress-bar"><div id="training-progress" class="progress" style="width:0%"></div></div>
-<div id="training-question" class="card"></div>
-<div class="nav-buttons">
-<button id="training-prev" class="btn-secondary" disabled>&larr; السابق</button>
-<span id="training-counter" class="counter">1 / 1</span>
-<button id="training-next" class="btn-primary">التالي &rarr;</button>
-<button id="training-submit" class="btn-success" style="display:none;">إنهاء التدريب</button>
+
+<div class="page" id="results-page">
+  <div id="results-content"></div>
 </div>
-</section>
-<section id="screen-test" class="screen">
-<div id="test-start" class="card">
-<div class="icon-header">&#x1F4DD;</div>
-<h2>الاختبار النهائي</h2>
-<p>يتكون الاختبار من 25 سؤالاً (اختيار من متعدد + صح/خطأ)</p>
-<p class="info-text">نسبة النجاح: 70%<br>الوقت المتوقع: 30 دقيقة<br>يجب اجتياز جميع الدروس أولاً</p>
-<button id="btn-start-test" class="btn-primary btn-lg">بدء الاختبار &#x1F680;</button>
+
+<div class="page" id="certificate-page">
+  <div id="certificate-content"></div>
 </div>
-<div id="test-quiz" style="display:none;">
-<div class="quiz-header">
-<span id="test-student-name"></span>
-<span id="test-timer">00:00</span>
-<span id="test-counter">السؤال 1 من 25</span>
+
+<div class="page" id="leaderboard-page">
+  <div class="flex-between flex-wrap gap-10 mb-20">
+    <h2>🏆 لوحة الشرف</h2>
+    <button class="btn btn-outline btn-sm" onclick="navigate('lessons')">← العودة</button>
+  </div>
+  <div id="leaderboard-content"></div>
 </div>
-<div class="progress-bar"><div id="test-progress" class="progress" style="width:0%"></div></div>
-<div id="test-question" class="card"></div>
-<div class="nav-buttons">
-<button id="test-prev" class="btn-secondary" disabled>&larr; السابق</button>
-<button id="test-next" class="btn-primary">التالي &rarr;</button>
-<button id="test-submit" class="btn-success" style="display:none;">إنهاء الاختبار</button>
+
+<div class="page" id="admin-page">
+  <div class="flex-between flex-wrap gap-10 mb-20">
+    <h2>⚙️ لوحة الإدارة</h2>
+    <div class="flex-center gap-10 flex-wrap">
+      <span style="font-size:14px;color:var(--text-light)">👤 د/ محمد فرج</span>
+      <button class="btn btn-outline btn-sm" onclick="adminLogout()">🚪 خروج</button>
+    </div>
+  </div>
+  <div class="admin-sidebar">
+    <div class="admin-nav" id="admin-nav"></div>
+  </div>
+  <div id="admin-sections"></div>
 </div>
-</div>
-</section>
-<section id="screen-results" class="screen">
-<div class="card results-card">
-<div class="icon-header">&#x1F3C6;</div>
-<h2>نتيجتك</h2>
-<div id="result-student" class="result-label"></div>
-<div class="result-circle" id="result-circle"><span id="result-percentage">0%</span></div>
-<div id="result-pass-badge"></div>
-<div class="result-details">
-<p>الإجابات الصحيحة: <span id="result-correct">0</span> / <span id="result-total">25</span></p>
-<p>الإجابات الخاطئة: <span id="result-wrong">0</span></p>
-<p>الوقت المستغرق: <span id="result-time">00:00</span></p>
-<p>نقاط الخبرة المكتسبة: <span id="result-xp">0</span> XP</p>
-<p>المستوى الحالي: <span id="result-level"></span></p>
-</div>
-<div id="result-skills-review" class="skills-review"></div>
-<div class="result-actions">
-<button id="btn-result-review" class="btn-secondary">&#x1F50D; مراجعة الإجابات</button>
-<button id="btn-result-certificate" class="btn-certificate" style="display:none;">&#x1F3C5; عرض الشهادة</button>
-<button id="btn-result-retry" class="btn-primary">&#x1F504; إعادة الاختبار</button>
-<button id="btn-result-lessons" class="btn-secondary">&#x1F4DA; العودة للدروس</button>
-</div>
-</div>
-<div id="review-container" style="display:none;" class="card"></div>
-</section>
-<section id="screen-certificate" class="screen">
-<div class="certificate-wrapper" id="certificate-content">
-<div class="certificate">
-<div class="cert-header"><div class="cert-icon">&#x1F3E6;</div><h1>شهادة تقدير</h1><p class="cert-subtitle">إتمام دورة "المعالجة المحاسبية لعمليات قسم المقاصة"</p></div>
-<div class="cert-body">
-<p class="cert-line">يشهد الموقع الإلكتروني للاختبارات بأن</p>
-<h2 id="cert-name" class="cert-name"></h2>
-<p class="cert-line">قد اجتاز الاختبار النهائي بنسبة</p>
-<div class="cert-percentage" id="cert-percentage"></div>
-<div class="cert-level-badge" id="cert-level-badge"></div>
-<div class="cert-details"><span>رقم الشهادة: <strong id="cert-number"></strong></span><span>التاريخ: <strong id="cert-date"></strong></span></div>
-<div class="cert-details"><span>الإجابات الصحيحة: <strong id="cert-correct"></strong></span><span>الدرجة: <strong id="cert-score"></strong>%</span></div>
-</div>
-<div class="cert-footer">
-<div class="cert-stamp">&#x1F3C6;</div>
-<div class="cert-signature"><p>د. محمد فرج</p><p>المشرف الأكاديمي</p></div>
-<div class="cert-seal">&#x2714;</div>
-</div>
-</div>
-</div>
-<div class="cert-actions">
-<button id="btn-cert-download" class="btn-primary">&#x1F4E5; تحميل PDF</button>
-<button id="btn-cert-share" class="btn-secondary">&#x1F91D; مشاركة</button>
-<button id="btn-cert-back" class="btn-secondary">&larr; العودة للنتائج</button>
-</div>
-</section>
-<section id="screen-leaderboard" class="screen">
-<div class="page-header"><h2>&#x1F3C6; لوحة المتصدرين</h2><p>أفضل الطلاب حسب نقاط الخبرة</p></div>
-<div id="leaderboard-content" class="card"></div>
-</section>
-<section id="screen-certificates" class="screen">
-<div class="page-header"><h2>&#x1F3C5; شهاداتي</h2><p>جميع الشهادات التي حصلت عليها</p></div>
-<div id="certificates-list" class="card"></div>
-</section>
-<section id="screen-admin" class="screen">
-<div class="page-header"><h2>&#x2699; لوحة الإدارة</h2><p>مرحباً د. محمد فرج</p></div>
-<div class="admin-tabs">
-<button class="admin-tab active" data-tab="students">&#x1F465; الطلاب</button>
-<button class="admin-tab" data-tab="results">&#x1F4CA; النتائج</button>
-<button class="admin-tab" data-tab="progress">&#x1F4C8; التقدم</button>
-<button class="admin-tab" data-tab="questions">&#x2753; الأسئلة</button>
-<button class="admin-tab" data-tab="settings">&#x2699; الإعدادات</button>
-</div>
-<div id="admin-students" class="admin-panel active"></div>
-<div id="admin-results" class="admin-panel"></div>
-<div id="admin-progress" class="admin-panel"></div>
-<div id="admin-questions" class="admin-panel"></div>
-<div id="admin-settings" class="admin-panel"></div>
-</section>
-</main>
-</div>
-<div id="toast" class="toast"></div>
-<div id="overlay" class="overlay"></div>
-<script src="https://cdn.jsdelivr.net/npm/dexie@3.2.4/dist/dexie.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
 <script>
-// ===== DATABASE =====
-const db = new Dexie('ClearingEduDB');
-db.version(1).stores({
-  students: '++id, name',
-  progress: '++id, studentId, lessonId',
-  testResults: '++id, studentId, date',
-  certificates: '++id, studentId, certNumber',
-  settings: '++id, key',
-  leaderboard: '++id, studentId'
-});
-
-// ===== LEVELS =====
-const LEVELS = [
-  { name: 'مبتدئ', minXP: 0, emoji: '🌱', color: '#10B981' },
-  { name: 'متعلم', minXP: 100, emoji: '📚', color: '#3B82F6' },
-  { name: 'متقدم', minXP: 300, emoji: '🚀', color: '#7C3AED' },
-  { name: 'محترف', minXP: 600, emoji: '👑', color: '#F59E0B' }
-];
-
-// ===== LESSON DATA =====
+// ======================== DATA ========================
 const LESSONS = [
-  {id:1,title:'مقدمة عن غرفة المقاصة',icon:'🏛️',summary:'تعريف غرفة المقاصة، موقعها، أطرافها، وكيفية عملها',objectives:['فهم مفهوم غرفة المقاصة ودورها','معرفة موقع غرفة المقاصة (البنك المركزي المصري)','التعرف على أطراف عملية المقاصة الثلاثة','فهم كيفية تبادل الشيكات وتسويتها'],sections:[{title:'مقدمة',type:'text',content:'<p>غرفة المقاصة هي مكان بالبنك المركزي المصري (القاهرة / الإسكندرية) حيث يتبادل فيها البنوك الأعضاء الشيكات بواسطة مندوبي البنوك. يتسلم كل مندوب الشيكات المسحوبة على بنكه من المندوبين الآخرين ويسلم لهم الشيكات التي لصالحهم ومسحوبة عليهم، بحيث يتم عمل مقاصة بين ماله وما عليه وتسوية ذلك عن طريق حسابات البنوك المفتوحة لدى البنك المركزي.</p>'},{title:'خطوات عملية المقاصة',type:'text',content:'<p>تقوم عملية المقاصة في البنوك التجارية في قسم المقاصة على النحو التالي:</p><ol><li>يقوم قسم الحسابات الجارية في البنوك التجارية بتجميع الشيكات المقدمة من العملاء المسحوبة على بنوك أخرى ويرسلها إلى قسم المقاصة. ويقوم البنك بفرز كل شيك حسب البنك المسحوب عليها هذه الشيكات حسب تصنيفها.</li><li>أخذ المرفقات للشيكات مثل تحرير إضافة من أصل وصورتين.</li><li>يقوم بعد ذلك مندوب البنك بأخذ المقاصة مع مرفقاتها إلى قسم المقاصة.</li></ol>'},{title:'أطراف عملية المقاصة',type:'text',content:'<p>الأطراف في عملية المقاصة هم:</p><div class="highlight"><strong>1 - البنوك المشتركة في المقاصة.</strong><br><strong>2 - غرفة المقاصة.</strong><br><strong>3 - البنك المركزي.</strong></div>'}],rules:['غرفة المقاصة توجد في البنك المركزي المصري (القاهرة / الإسكندرية)','يتم تبادل الشيكات بواسطة مندوبي البنوك','أطراف عملية المقاصة: البنوك المشتركة، غرفة المقاصة، البنك المركزي','التسوية تتم عن طريق حسابات البنوك لدى البنك المركزي','قسم الحسابات الجارية يجمع الشيكات ويرسلها لقسم المقاصة','يتم أخذ مرفقات للشيكات من أصل وصورتين'],solvedExamples:[{question:'مثال: ما هي أطراف عملية المقاصة؟',answer:'أطراف عملية المقاصة هم: 1- البنوك المشتركة في المقاصة. 2- غرفة المقاصة. 3- البنك المركزي.'},{question:'مثال: أين تقع غرفة المقاصة في مصر؟',answer:'تقع غرفة المقاصة في البنك المركزي المصري في القاهرة والإسكندرية.'}],commonMistakes:['الاعتقاد أن غرفة المقاصة توجد في البنوك التجارية (بل توجد في البنك المركزي)','الاعتقاد أن أطراف المقاصة هم طرفان فقط (البنوك وغرفة المقاصة) (بل 3 أطراف)','الاعتقاد أن التسوية تتم نقداً بين البنوك مباشرة (بل عن طريق حساباتهم لدى البنك المركزي)']},
-  {id:2,title:'استلام شيكات لصالح عملاء البنك',icon:'📥',summary:'القيود المحاسبية للخطوة الأولى: استلام شيكات مسحوبة لصالح عملاء البنك',objectives:['فهم القيود المحاسبية عند استلام الشيكات من العميل','معرفة قيد إرسال الشيكات لغرفة المقاصة','فهم قيد إثبات الشيكات المحصلة','معرفة قيد إثبات الشيكات المرفوضة'],sections:[{title:'1- استلام الشيكات من العميل',type:'text',content:'<div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">×× من حـ/ شيكات للتحصيل<br>&nbsp;&nbsp;&nbsp;&nbsp;×× إلى حـ/ مودعي شيكات للتحصيل</p><p style="text-align:center;margin-top:8px;font-weight:600;">(استلام شيكات من العميل)</p></div>'},{title:'2- إرسال الشيكات لغرفة المقاصة',type:'text',content:'<div class="highlight"><strong>ملاحظة:</strong> يتم إرسال الشيكات المقبولة فقط إلى غرفة المقاصة.</div><div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">×× من حـ/ غرفة المقاصة<br>&nbsp;&nbsp;&nbsp;&nbsp;×× إلى حـ/ شيكات للتحصيل</p><p style="text-align:center;margin-top:8px;font-weight:600;">(إرسال الشيكات لغرفة المقاصة)</p></div>'},{title:'3- إثبات الشيكات المحصلة',type:'text',content:'<div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">×× من حـ/ مودعي شيكات للتحصيل<br>&nbsp;&nbsp;&nbsp;&nbsp;إلى مذكورين<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ عمولة تحصيل (إن وجدت)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ الحسابات الجارية الدائنة أو المدينة</p><p style="text-align:center;margin-top:8px;font-weight:600;">(إثبات الشيكات المحصلة)</p></div>'},{title:'4- إثبات الشيكات المرفوضة',type:'text',content:'<div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">×× من حـ/ مودعي شيكات للتحصيل<br>&nbsp;&nbsp;&nbsp;&nbsp;×× إلى حـ/ شيكات للتحصيل</p><p style="text-align:center;margin-top:8px;font-weight:600;">(إثبات الشيكات المرفوضة)</p></div>'}],rules:['قيد استلام الشيكات: من حـ/ شيكات للتحصيل إلى حـ/ مودعي شيكات للتحصيل','قيد إرسال الشيكات لغرفة المقاصة: من حـ/ غرفة المقاصة إلى حـ/ شيكات للتحصيل','يتم إرسال الشيكات المقبولة فقط إلى غرفة المقاصة','قيد إثبات الشيكات المحصلة: من حـ/ مودعي شيكات للتحصيل إلى مذكورين','الحسابات الدائنة في التحصيل: عمولة تحصيل + الحسابات الجارية','قيد إثبات الشيكات المرفوضة: من حـ/ مودعي شيكات للتحصيل إلى حـ/ شيكات للتحصيل'],solvedExamples:[{question:'مثال: استلم البنك من العميل أحمد شيكات للتحصيل بقيمة 100,000 جنيه. أثبت قيد الاستلام.',answer:'من حـ/ شيكات للتحصيل 100,000 &larr; إلى حـ/ مودعي شيكات للتحصيل 100,000'},{question:'مثال: تم إرسال شيكات مقبولة بقيمة 80,000 جنيه إلى غرفة المقاصة. أثبت القيد.',answer:'من حـ/ غرفة المقاصة 80,000 &larr; إلى حـ/ شيكات للتحصيل 80,000'},{question:'مثال: تم تحصيل شيكات بقيمة 80,000 جنيه وخصمت العمولة 500 جنيه. أثبت قيد التحصيل.',answer:'من حـ/ مودعي شيكات للتحصيل 80,000 &larr; إلى مذكورين (حـ/ عمولة تحصيل 500, حـ/ الحسابات الجارية الدائنة 79,500)'}],commonMistakes:['الخلط بين القيد الأول (من شيكات للتحصيل) والقيد الثاني (من غرفة المقاصة)','الاعتقاد أن جميع الشيكات ترسل لغرفة المقاصة (بل المقبولة فقط)','نسيان حساب عمولة التحصيل في قيد إثبات الشيكات المحصلة']},
-  {id:3,title:'خصم شيكات على العملاء والتسوية',icon:'⚖️',summary:'الخطوتان الثانية والثالثة: خصم شيكات مسحوبة على العملاء وتسوية المركز النهائي',objectives:['فهم قيد خصم الشيكات المسحوبة على عملاء البنك','معرفة كيفية تسوية المركز النهائي للمقاصة','التمييز بين نتيجتي التسوية (لصالح البنك / في غير صالح البنك)','تطبيق قيود التسوية مع البنك المركزي'],sections:[{title:'الخطوة الثانية: استلام شيكات مسحوبة على عملاء البنك',type:'text',content:'<p>عند استلام شيكات مسحوبة على عملاء البنك، يتم خصمها من حساباتهم الجارية:</p><div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">×× من حـ/ الحسابات الجارية الدائنة<br>&nbsp;&nbsp;&nbsp;&nbsp;×× إلى حـ/ غرفة المقاصة</p><p style="text-align:center;margin-top:8px;font-weight:600;">(خصم شيكات مسحوبة على عملاء البنك)</p></div>'},{title:'الخطوة الثالثة: تسوية المركز النهائي للمقاصة',type:'text',content:'<p>يتم تحديد نتيجة المقاصة بمقارنة:</p><div class="highlight"><strong>قيمة الشيكات المسحوبة لصالح عملاء البنك والمقبولة</strong> مقابل <strong>قيمة الشيكات المسحوبة على عملائه</strong></div>'},{title:'نتيجة المقاصة لصالح البنك',type:'text',content:'<p>عندما تكون قيمة الشيكات المسحوبة لصالح عملاء البنك والمقبولة <strong>أكبر من</strong> قيمة الشيكات المسحوبة على عملائه:</p><div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">×× من حـ/ البنك المركزي<br>&nbsp;&nbsp;&nbsp;&nbsp;×× إلى حـ/ غرفة المقاصة</p><p style="text-align:center;margin-top:8px;font-weight:600;">(تسوية لصالح البنك)</p></div>'},{title:'نتيجة المقاصة في غير صالح البنك',type:'text',content:'<p>عندما تكون قيمة الشيكات المسحوبة لصالح عملاء البنك والمقبولة <strong>أقل من</strong> قيمة الشيكات المسحوبة على عملائه:</p><div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">×× من حـ/ غرفة المقاصة<br>&nbsp;&nbsp;&nbsp;&nbsp;×× إلى حـ/ البنك المركزي</p><p style="text-align:center;margin-top:8px;font-weight:600;">(تسوية في غير صالح البنك)</p></div>'}],rules:['خصم شيكات على العملاء: من حـ/ الحسابات الجارية الدائنة إلى حـ/ غرفة المقاصة','نتيجة لصالح البنك: قيمة الشيكات لصالحه > قيمة الشيكات عليه','نتيجة في غير صالح البنك: قيمة الشيكات لصالحه < قيمة الشيكات عليه','قيد التسوية لصالح البنك: من حـ/ البنك المركزي إلى حـ/ غرفة المقاصة','قيد التسوية في غير صالح البنك: من حـ/ غرفة المقاصة إلى حـ/ البنك المركزي','البنك المركزي هو جهة التسوية النهائية'],solvedExamples:[{question:'مثال: بلغت قيمة الشيكات المسحوبة على عملاء البنك 200,000 جنيه. أثبت قيد الخصم.',answer:'من حـ/ الحسابات الجارية الدائنة 200,000 &larr; إلى حـ/ غرفة المقاصة 200,000'},{question:'مثال: قيمة الشيكات لصالح البنك 500,000 جنيه وقيمة الشيكات عليه 300,000 جنيه. أثبت قيد التسوية.',answer:'نتيجة المقاصة لصالح البنك (500,000 > 300,000). من حـ/ البنك المركزي 200,000 &larr; إلى حـ/ غرفة المقاصة 200,000'},{question:'مثال: قيمة الشيكات لصالح البنك 100,000 جنيه وقيمة الشيكات عليه 150,000 جنيه. أثبت قيد التسوية.',answer:'نتيجة المقاصة في غير صالح البنك (100,000 < 150,000). من حـ/ غرفة المقاصة 50,000 &larr; إلى حـ/ البنك المركزي 50,000'}],commonMistakes:['الخلط بين قيد خصم الشيكات (من الحسابات الجارية) وقيد التسوية (من البنك المركزي أو إلى البنك المركزي)','الاعتقاد أن التسوية دائماً لصالح البنك','الخلط بين القيدين في التسوية: لصالح البنك (من البنك المركزي) وفي غير صالحه (إلى البنك المركزي)']},
-  {id:4,title:'قيود اليومية في غرفة المقاصة',icon:'📋',summary:'القيود المحاسبية في دفاتر غرفة المقاصة لتسوية مراكز البنوك',objectives:['فهم قيد إثبات دائنية ومديونية البنوك','معرفة قيد خصم مديونية البنوك من حساباتهم','فهم قيد إضافة دائنية البنوك إلى حساباتهم'],sections:[{title:'1- إثبات دائنية ومديونية البنوك',type:'text',content:'<p>يتم إثبات دائنية ومديونية البنوك من واقع مراكزهم الصافية في نهاية كل يوم:</p><div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">من مذكورين (حـ/ البنوك المدينة)<br>&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....<br>&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....<br>إلى مذكورين (حـ/ البنوك الدائنة)<br>&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....<br>&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....</p></div>'},{title:'2- خصم مديونية البنوك المدينة',type:'text',content:'<p>يتم إثبات خصم مديونية البنوك المدينة من حساباتهم الجارية لدى البنك المركزي:</p><div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">×× من حـ/ البنك المركزي<br>&nbsp;&nbsp;&nbsp;&nbsp;إلى مذكورين (حـ/ البنوك المدينة)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....</p></div>'},{title:'3- إضافة دائنية البنوك الدائنة',type:'text',content:'<p>يتم إثبات إضافة دائنية البنوك الدائنة إلى حساباتهم الجارية لدى البنك المركزي:</p><div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">من مذكورين (حـ/ البنوك الدائنة)<br>&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....<br>&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....<br>&nbsp;&nbsp;&nbsp;&nbsp;إلى حـ/ البنك المركزي ××</p></div>'}],rules:['القيد الأول: من مذكورين (البنوك المدينة) إلى مذكورين (البنوك الدائنة)','القيد الثاني: من حـ/ البنك المركزي إلى مذكورين (البنوك المدينة)','القيد الثالث: من مذكورين (البنوك الدائنة) إلى حـ/ البنك المركزي','محاسبة غرفة المقاصة تتم في نهاية كل يوم','البنوك المدينة هي التي عليها مبالغ مستحقة للبنوك الأخرى','البنوك الدائنة هي التي لها مبالغ مستحقة لدى البنوك الأخرى'],solvedExamples:[{question:'مثال: في نهاية اليوم، البنك الأهلي مدينة بمبلغ 500,000 والبنك التجاري دائن بنفس المبلغ. أثبت قيد الإثبات في غرفة المقاصة.',answer:'من مذكورين (حـ/ البنك الأهلي 500,000) إلى مذكورين (حـ/ البنك التجاري 500,000)'},{question:'مثال: تم خصم 500,000 جنيه من البنك الأهلي (بنك مدين) لدى البنك المركزي. أثبت القيد.',answer:'من حـ/ البنك المركزي 500,000 إلى مذكورين (حـ/ البنك الأهلي 500,000)'}],commonMistakes:['الخلط بين البنوك المدينة (المدينة في القيد الأول) والبنوك الدائنة (الدائنة في القيد الأول)','الاعتقاد أن غرفة المقاصة تسجل القيود في دفاتر البنوك التجارية','الخلط بين القيد الثاني (خصم من البنك المركزي) والقيد الثالث (إضافة إلى البنك المركزي)']},
-  {id:5,title:'قيود اليومية في البنك المركزي',icon:'🏦',summary:'القيود المحاسبية في دفاتر البنك المركزي لتسوية المقاصة',objectives:['فهم قيد إثبات المبالغ المستحقة للبنوك الدائنة','معرفة قيد إثبات المبالغ المستحقة على البنوك المدينة','فهم دور البنك المركزي في عملية المقاصة'],sections:[{title:'1- إثبات المبالغ المستحقة للبنوك الدائنة',type:'text',content:'<p>يتم إثبات المبالغ المستحقة للبنوك الدائنة طرف البنوك الأخرى:</p><div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">×× من حـ/ غرفة المقاصة<br>&nbsp;&nbsp;&nbsp;&nbsp;إلى مذكورين (حـ/ البنوك الدائنة)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....</p></div>'},{title:'2- إثبات المبالغ المستحقة على البنوك المدينة',type:'text',content:'<p>يتم إثبات المبالغ المستحقة على البنوك المدينة لصالح البنوك الأخرى:</p><div class="rule-box"><p style="direction:ltr;text-align:center;font-family:monospace;font-size:1.1rem;">من مذكورين (حـ/ البنوك المدينة)<br>&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....<br>&nbsp;&nbsp;&nbsp;&nbsp;×× حـ/ البنك ....<br>&nbsp;&nbsp;&nbsp;&nbsp;إلى حـ/ غرفة المقاصة ××</p></div>'}],rules:['القيد الأول في البنك المركزي: من حـ/ غرفة المقاصة إلى مذكورين (البنوك الدائنة)','القيد الثاني في البنك المركزي: من مذكورين (البنوك المدينة) إلى حـ/ غرفة المقاصة','حساب غرفة المقاصة هو الحساب المقابل في كلا القيدين','في القيد الأول: غرفة المقاصة مدينة والبنوك الدائنة دائنة','في القيد الثاني: البنوك المدينة مدينة وغرفة المقاصة دائنة','البنك المركزي يقوم بتسوية حسابات البنوك لدى'],solvedExamples:[{question:'مثال: في البنك المركزي، البنك التجاري دائن بمبلغ 500,000 جنيه. أثبت القيد.',answer:'من حـ/ غرفة المقاصة 500,000 &larr; إلى مذكورين (حـ/ البنك التجاري 500,000)'},{question:'مثال: في البنك المركزي، البنك الأهلي مدين بمبلغ 500,000 جنيه. أثبت القيد.',answer:'من مذكورين (حـ/ البنك الأهلي 500,000) &larr; إلى حـ/ غرفة المقاصة 500,000'}],commonMistakes:['الخلط بين قيد البنك المركزي (من غرفة المقاصة) وقيد غرفة المقاصة (من البنك المركزي)','الاعتقاد أن دفاتر البنك المركزي لا تسجل قيود المقاصة','الخلط بين البنوك الدائنة (دائنة في القيد الأول) والبنوك المدينة (مدينة في القيد الثاني)']}
+  {
+    id:1,title:'مقدمة عن غرفة المقاصة',
+    desc:'تعريف غرفة المقاصة ودورها في تسوية المعاملات البنكية',
+    objectives:[
+      'تعريف غرفة المقاصة وبيان نشأتها',
+      'توضيح دور غرفة المقاصة في النظام البنكي',
+      'التعرف على أنواع المقاصة (يدوية وإلكترونية)',
+      'فهم أهمية غرفة المقاصة في تسوية الشيكات',
+      'التعرف على الأطراف المشاركة في عملية المقاصة'
+    ],
+    steps:[
+      {title:'نشأة غرفة المقاصة',content:'نشأت غرفة المقاصة كحل لتنظيم عملية تبادل الشيكات بين البنوك، حيث كانت البنوك ترسل مندوبيها لتبادل الشيكات يدوياً في مكان محدد.'},
+      {title:'تعريف غرفة المقاصة',content:'هي مؤسسة أو إدارة تابعة للبنك المركزي تتولى عملية تبادل الشيكات والأوراق المالية بين البنوك الأعضاء وتسوية الأرصدة الناتجة عنها.'},
+      {title:'آلية العمل',content:'تجتمع البنوك الأعضاء في موعد محدد يومياً لتبادل الشيكات، ثم تحسب صافي المديونية أو الدائنية لكل بنك، ويتم التسوية النهائية عبر حسابات البنوك في البنك المركزي.'},
+      {title:'المقاصة الإلكترونية',content:'مع التطور التكنولوجي، تم تطبيق نظام المقاصة الإلكترونية الذي يسمح بتبادل صور الشيكات إلكترونياً دون الحاجة للتبادل المادي، مما يسرع عملية التسوية.'},
+      {title:'أهمية غرفة المقاصة',content:'تساهم غرفة المقاصة في تقليل مخاطر التعامل بالشيكات، وتسريع عملية التحصيل، وتقليل تكاليف التعامل بين البنوك، وتعزيز كفاءة النظام المالي.'}
+    ],
+    rules:[
+      'يتم تسوية صافي المديونية والدائنية بين البنوك في غرفة المقاصة يومياً',
+      'تخضع عمليات المقاصة لرقابة وإشراف البنك المركزي',
+      'جميع البنوك المرخصة ملزمة بالمشاركة في غرفة المقاصة'
+    ],
+    examples:[
+      {q:'مثال: قام بنك مصر بإيداع شيكات بقيمة 500,000 ج على بنك القاهرة، وقام بنك القاهرة بإيداع شيكات بقيمة 300,000 ج على بنك مصر. المطلوب: حساب صافي المديونية.',s:'صافي المديونية لبنك القاهرة لصالح بنك مصر = 500,000 - 300,000 = 200,000 ج. يكون بنك القاهرة مديوناً لبنك مصر بمبلغ 200,000 ج.'},
+      {q:'إذا كان صافي الدائن لبنك الإسكندرية 150,000 ج ومديناً لبنك القاهرة 80,000 ج، فما هو صافي الموقف؟',s:'صافي المركز الدائن لبنك الإسكندرية = 150,000 - 80,000 = 70,000 ج دائن.'}
+    ],
+    mistakes:[
+      'الخلط بين غرفة المقاصة والبنك المركزي - غرفة المقاصة آلية تسوية والبنك المركزي جهة رقابية',
+      'الاعتقاد بأن المقاصة تشمل الشيكات فقط - تشمل أيضاً الأوراق المالية والتحويلات',
+      'عدم فهم أن التسوية تتم بالصافي وليس بإجمالي المبالغ'
+    ]
+  },
+  {
+    id:2,title:'قيود اليومية في دفاتر البنك التجاري',
+    desc:'تسجيل قيود اليومية للعمليات المصرفية في دفاتر البنك التجاري',
+    objectives:[
+      'فهم القيود المحاسبية لعمليات المقاصة في البنك التجاري',
+      'التمييز بين حساب المقاصة مدينة وحساب المقاصة دائنة',
+      'تسجيل قيود إرسال الشيكات للتحصيل',
+      'تسجيل قيود استلام الشيكات المحصلة',
+      'إعداد قيد التسوية النهائية في نهاية جلسة المقاصة'
+    ],
+    steps:[
+      {title:'عند إرسال الشيكات للمقاصة',content:'يقوم البنك التجاري بقيد إرسال الشيكات إلى غرفة المقاصة، حيث يتم خصم قيمتها من حساب العملاء المدينة وإضافتها إلى حساب المقاصة.'},
+      {title:'عند استلام الشيكات',content:'عند استلام الشيكات من غرفة المقاصة على البنك، يتم تسجيلها في حساب المقاصة المدينة مقابل حساب العملاء الدائنة.'},
+      {title:'تسوية المقاصة',content:'في نهاية جلسة المقاصة، يتم تسوية حساب المقاصة المدينة مع حساب المقاصة الدائنة وإظهار صافي المركز.'},
+      {title:'التسوية مع البنك المركزي',content:'يقوم البنك التجاري بتسوية صافي المركز مع البنك المركزي عن طريق حساب جاري البنك التجاري لدى البنك المركزي.'},
+      {title:'إثبات المصروفات',content:'يتم إثبات مصروفات المقاصة (مصروفات المقاصة، عمولات) التي تخصم من حساب البنك التجاري.'}
+    ],
+    rules:[
+      'حساب المقاصة مدينة مقابل العملاء دائنة عند استلام شيكات على البنك',
+      'حساب العملاء مدينة مقابل المقاصة دائنة عند إرسال شيكات للتحصيل',
+      'يقفل حساب المقاصة في نهاية الجلسة ويظهر الفرق في حساب التسوية'
+    ],
+    examples:[
+      {q:'أرسل بنك القاهرة شيكات بقيمة 600,000 ج إلى غرفة المقاصة لتحصيل قيمتها من بنك مصر. المطلوب: قيد اليومية في دفاتر بنك القاهرة.',s:'600,000 من ح/ المقاصة (دائنة) \n600,000 إلى ح/ العملاء (دائن) \n- إرسال شيكات للمقاصة لتحصيلها.'},
+      {q:'استلم بنك القاهرة من غرفة المقاصة شيكات بقيمة 400,000 ج مسحوبة عليه. المطلوب: قيد اليومية.',s:'400,000 من ح/ العملاء (مدين) \n400,000 إلى ح/ المقاصة (مدينة) \n- استلام شيكات من المقاصة على البنك.'}
+    ],
+    mistakes:[
+      'عكس اتجاه القيد - يجب الانتباه لحالة الإرسال مقابل الاستلام',
+      'إهمال إثبات حساب المقاصة كحاب وسيط',
+      'الخلط بين حساب المقاصة المدينة والدائنة'
+    ]
+  },
+  {
+    id:3,title:'قيود اليومية في غرفة المقاصة',
+    desc:'كيفية تسجيل قيود التسوية في دفاتر غرفة المقاصة نفسها',
+    objectives:[
+      'فهم دور غرفة المقاصة ككيان محاسبي',
+      'تسجيل قيود التسوية بين البنوك في غرفة المقاصة',
+      'إعداد قيد صافي المديونية والدائنية',
+      'فهم آلية التسوية الإجمالية مقابل الصافية',
+      'إعداد كشف التسوية النهائي'
+    ],
+    steps:[
+      {title:'تجميع بيانات البنوك',content:'تقوم غرفة المقاصة بتجميع بيانات الشيكات المرسلة من كل بنك والمرسلة إليه.'},
+      {title:'حساب صافي المراكز',content:'تحسب غرفة المقاصة صافي المركز (مدين أو دائن) لكل بنك عضو في جلسة المقاصة.'},
+      {title:'تسجيل القيود في دفاتر المقاصة',content:'تسجل غرفة المقاصة قيود التسوية حيث تظهر البنوك المدينة والبنوك الدائنة ويسجل صافي الفرق.'},
+      {title:'إعداد كشف التسوية',content:'يتم إعداد كشف تسوية يوضح أرصدة البنوك المدينة والدائنة وصافي الموقف.'},
+      {title:'إرسال النتائج للبنك المركزي',content:'ترسل غرفة المقاصة نتائج التسوية إلى البنك المركزي لتعديل أرصدة البنوك في دفاتره.'}
+    ],
+    rules:[
+      'غرفة المقاصة تسجل البنوك المدينة في الجانب المدين والبنوك الدائنة في الجانب الدائن',
+      'مجموع البنوك المدينة يجب أن يساوي مجموع البنوك الدائنة',
+      'يتم تسوية الفروق من خلال حساب تسوية المقاصة'
+    ],
+    examples:[
+      {q:'في جلسة مقاصة، كان بنك مصر دائناً بمبلغ 800,000 ج وبنك القاهرة مديناً بمبلغ 800,000 ج. المطلوب: قيد التسوية في دفاتر غرفة المقاصة.',s:'800,000 من ح/ بنك القاهرة (مدين) \n800,000 إلى ح/ بنك مصر (دائن) \n- تسوية عمليات المقاصة بين البنوك.'},
+      {q:'إذا كان بنك الإسكندرية دائناً بمبلغ 300,000 ج وبنك القاهرة مديناً بمبلغ 200,000 ج وبنك مصر مديناً بمبلغ 100,000 ج.',s:'200,000 من ح/ بنك القاهرة (مدين) \n100,000 من ح/ بنك مصر (مدين) \n300,000 إلى ح/ بنك الإسكندرية (دائن)'}
+    ],
+    mistakes:[
+      'عدم التأكد من تساوي الجانب المدين مع الدائن',
+      'الخلط بين البنك المدين والبنك الدائن',
+      'تسجيل القيد من منظور البنك التجاري بدلاً من منظور غرفة المقاصة'
+    ]
+  },
+  {
+    id:4,title:'قيود اليومية في دفاتر البنك المركزي',
+    desc:'تسجيل قيود التسوية النهائية في دفاتر البنك المركزي',
+    objectives:[
+      'فهم دور البنك المركزي في تسوية المقاصة',
+      'تسجيل تعديل أرصدة البنوك التجارية في دفاتر البنك المركزي',
+      'إثبات عمولة المقاصة في دفاتر البنك المركزي',
+      'فهم العلاقة بين البنك المركزي وغرفة المقاصة',
+      'إعداد قيد التسوية النهائي الشامل'
+    ],
+    steps:[
+      {title:'استلام نتائج المقاصة',content:'يستلم البنك المركزي من غرفة المقاصة كشفاً بنتائج جلسة المقاصة موضحاً به البنوك المدينة والدائنة وصافي المبالغ.'},
+      {title:'تسجيل القيود في الحسابات الجارية',content:'يقوم البنك المركزي بتعديل أرصدة الحسابات الجارية للبنوك التجارية لديه بحسب نتائج المقاصة.'},
+      {title:'خصم البنوك المدينة',content:'يتم خصم قيمة صافي المديونية من الحساب الجاري لكل بنك مدين في دفاتر البنك المركزي.'},
+      {title:'إضافة البنوك الدائنة',content:'تتم إضافة قيمة صافي الدائنية إلى الحساب الجاري لكل بنك دائن في دفاتر البنك المركزي.'},
+      {title:'إثبات عمولة المقاصة',content:'يقوم البنك المركزي بإثبات عمولة المقاصة المستحقة عن خدمات التسوية التي تقدمها غرفة المقاصة.'}
+    ],
+    rules:[
+      'البنك المركزي يعدل أرصدة البنوك التجارية بناءً على نتائج المقاصة',
+      'يتم خصم البنوك المدينة وإضافة البنوك الدائنة',
+      'عمولة المقاصة تثبت كإيراد في دفاتر البنك المركزي'
+    ],
+    examples:[
+      {q:'بناءً على نتائج المقاصة، بنك القاهرة مدين بمبلغ 250,000 ج وبنك مصر دائن بمبلغ 250,000 ج. المطلوب: قيد التسوية في دفاتر البنك المركزي.',s:'250,000 من ح/ بنك القاهرة (جاري) \n250,000 إلى ح/ بنك مصر (جاري) \n- تعديل أرصدة البنوك بناءً على نتائج المقاصة.'},
+      {q:'بلغت عمولة المقاصة 5,000 ج مستحقة على البنوك المدينة. المطلوب: قيد إثبات العمولة.',s:'5,000 من ح/ البنوك المدينة \n5,000 إلى ح/ إيرادات عمولة المقاصة \n- إثبات عمولة المقاصة.'}
+    ],
+    mistakes:[
+      'تسجيل القيد في دفاتر البنك التجاري بدلاً من البنك المركزي',
+      'إغفال إثبات عمولة المقاصة',
+      'الخلط بين خصم وإضافة أرصدة البنوك'
+    ]
+  }
 ];
 
-// ===== TRAINING QUESTIONS =====
-const TRAINING_QUESTIONS = {
-  1: [
-    {q:'أين تقع غرفة المقاصة في مصر؟',answers:['في البنوك التجارية','في البنك المركزي المصري','في وزارة المالية','في البورصة المصرية'],correct:1,skill:'مفهوم غرفة المقاصة'},
-    {q:'يتم تبادل الشيكات في غرفة المقاصة بواسطة',answers:['البريد المصري','مندوبي البنوك','العملاء أنفسهم','الشرطة'],correct:1,skill:'آلية عمل المقاصة'},
-    {q:'من أطراف عملية المقاصة',answers:['البنوك المشتركة وغرفة المقاصة والبنك المركزي','البنوك والعملاء فقط','البنك المركزي والحكومة فقط','غرفة المقاصة والبنوك التجارية فقط'],correct:0,skill:'أطراف المقاصة'},
-    {q:'عدد أطراف عملية المقاصة هو',answers:['2','3','4','5'],correct:1,skill:'أطراف المقاصة'},
-    {q:'تتم تسوية المقاصة عن طريق حسابات البنوك المفتوحة لدى',answers:['البنوك التجارية','غرفة المقاصة','البنك المركزي','وزارة المالية'],correct:2,skill:'التسوية'},
-    {q:'غرفة المقاصة توجد في',answers:['القاهرة فقط','الإسكندرية فقط','القاهرة والإسكندرية','جميع المحافظات'],correct:2,skill:'موقع غرفة المقاصة'},
-    {q:'صحيح أم خطأ: يقوم قسم الحسابات الجارية بتجميع الشيكات المقدمة من العملاء وإرسالها إلى قسم المقاصة',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'خطوات المقاصة'}
-  ],
-  2: [
-    {q:'القيد الأول عند استلام الشيكات من العميل هو',answers:['من حـ/ غرفة المقاصة / إلى حـ/ شيكات للتحصيل','من حـ/ شيكات للتحصيل / إلى حـ/ مودعي شيكات للتحصيل','من حـ/ مودعي شيكات للتحصيل / إلى حـ/ شيكات للتحصيل','من حـ/ البنك المركزي / إلى حـ/ غرفة المقاصة'],correct:1,skill:'قيد استلام الشيكات'},
-    {q:'عند إرسال الشيكات لغرفة المقاصة، يتم إرسال',answers:['جميع الشيكات','الشيكات المقبولة فقط','الشيكات المرفوضة فقط','الشيكات الكبيرة فقط'],correct:1,skill:'إرسال الشيكات'},
-    {q:'قيد إرسال الشيكات لغرفة المقاصة هو',answers:['من حـ/ غرفة المقاصة / إلى حـ/ شيكات للتحصيل','من حـ/ شيكات للتحصيل / إلى حـ/ غرفة المقاصة','من حـ/ البنك المركزي / إلى حـ/ غرفة المقاصة','من حـ/ الحسابات الجارية / إلى حـ/ شيكات للتحصيل'],correct:0,skill:'قيد إرسال الشيكات'},
-    {q:'عند إثبات الشيكات المحصلة، الحسابات الدائنة هي',answers:['شيكات للتحصيل فقط','عمولة تحصيل والحسابات الجارية','غرفة المقاصة فقط','البنك المركزي فقط'],correct:1,skill:'إثبات التحصيل'},
-    {q:'قيد إثبات الشيكات المرفوضة هو',answers:['من حـ/ شيكات للتحصيل / إلى حـ/ مودعي شيكات للتحصيل','من حـ/ مودعي شيكات للتحصيل / إلى حـ/ شيكات للتحصيل','من حـ/ غرفة المقاصة / إلى حـ/ شيكات للتحصيل','من حـ/ البنك المركزي / إلى حـ/ غرفة المقاصة'],correct:1,skill:'الشيكات المرفوضة'},
-    {q:'صحيح أم خطأ: يتم إرسال جميع الشيكات المستلمة من العملاء إلى غرفة المقاصة',answers:['صحيح','خطأ'],correct:1,isTF:true,skill:'إرسال الشيكات'},
-    {q:'صحيح أم خطأ: الحسابات الدائنة في قيد إثبات الشيكات المحصلة تشمل عمولة التحصيل',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'إثبات التحصيل'}
-  ],
-  3: [
-    {q:'قيد خصم شيكات مسحوبة على عملاء البنك هو',answers:['من حـ/ غرفة المقاصة / إلى حـ/ الحسابات الجارية الدائنة','من حـ/ الحسابات الجارية الدائنة / إلى حـ/ غرفة المقاصة','من حـ/ شيكات للتحصيل / إلى حـ/ الحسابات الجارية','من حـ/ البنك المركزي / إلى حـ/ غرفة المقاصة'],correct:1,skill:'خصم الشيكات'},
-    {q:'متى تكون نتيجة المقاصة لصالح البنك؟',answers:['قيمة الشيكات عليه أكبر','قيمة الشيكات لصالحه أكبر','القيمتان متساويتان','لا توجد نتيجة'],correct:1,skill:'نتيجة المقاصة'},
-    {q:'متى تكون نتيجة المقاصة في غير صالح البنك؟',answers:['قيمة الشيكات لصالحه أكبر','قيمة الشيكات عليه أكبر','القيمتان متساويتان','لا توجد نتيجة'],correct:1,skill:'نتيجة المقاصة'},
-    {q:'قيد التسوية لصالح البنك هو',answers:['من حـ/ غرفة المقاصة / إلى حـ/ البنك المركزي','من حـ/ البنك المركزي / إلى حـ/ غرفة المقاصة','من حـ/ الحسابات الجارية / إلى حـ/ البنك المركزي','من حـ/ شيكات للتحصيل / إلى حـ/ غرفة المقاصة'],correct:1,skill:'تسوية لصالح البنك'},
-    {q:'قيد التسوية في غير صالح البنك هو',answers:['من حـ/ البنك المركزي / إلى حـ/ غرفة المقاصة','من حـ/ غرفة المقاصة / إلى حـ/ البنك المركزي','من حـ/ الحسابات الجارية / إلى حـ/ البنك المركزي','من حـ/ شيكات للتحصيل / إلى حـ/ غرفة المقاصة'],correct:1,skill:'تسوية في غير صالح البنك'},
-    {q:'صحيح أم خطأ: في التسوية لصالح البنك، البنك المركزي هو الحساب المدين',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'تسوية لصالح البنك'},
-    {q:'صحيح أم خطأ: في التسوية في غير صالح البنك، البنك المركزي هو الحساب الدائن',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'تسوية في غير صالح البنك'}
-  ],
-  4: [
-    {q:'القيد الأول في غرفة المقاصة هو',answers:['من حـ/ البنك المركزي / إلى البنوك المدينة','من مذكورين (البنوك المدينة) / إلى مذكورين (البنوك الدائنة)','من مذكورين (البنوك الدائنة) / إلى البنك المركزي','من حـ/ غرفة المقاصة / إلى البنوك الدائنة'],correct:1,skill:'قيد غرفة المقاصة الأول'},
-    {q:'القيد الثاني في غرفة المقاصة هو',answers:['من مذكورين (البنوك الدائنة) / إلى البنك المركزي','من حـ/ البنك المركزي / إلى مذكورين (البنوك المدينة)','من مذكورين (البنوك المدينة) / إلى مذكورين (البنوك الدائنة)','من حـ/ غرفة المقاصة / إلى البنوك الدائنة'],correct:1,skill:'قيد غرفة المقاصة الثاني'},
-    {q:'القيد الثالث في غرفة المقاصة هو',answers:['من حـ/ البنك المركزي / إلى مذكورين (البنوك المدينة)','من مذكورين (البنوك الدائنة) / إلى حـ/ البنك المركزي','من مذكورين (البنوك المدينة) / إلى مذكورين (البنوك الدائنة)','من حـ/ غرفة المقاصة / إلى البنوك الدائنة'],correct:1,skill:'قيد غرفة المقاصة الثالث'},
-    {q:'في القيد الأول لغرفة المقاصة، الحسابات المدينة تمثل',answers:['البنوك الدائنة','البنوك المدينة','البنك المركزي','غرفة المقاصة'],correct:1,skill:'البنوك المدينة'},
-    {q:'صحيح أم خطأ: محاسبة غرفة المقاصة تتم في نهاية كل أسبوع',answers:['صحيح','خطأ'],correct:1,isTF:true,skill:'توقيت المحاسبة'},
-    {q:'صحيح أم خطأ: في القيد الثالث لغرفة المقاصة، البنوك الدائنة مدينة والبنك المركزي دائن',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'قيد غرفة المقاصة الثالث'},
-    {q:'صحيح أم خطأ: البنوك المدينة هي التي لها مبالغ مستحقة لدى البنوك الأخرى',answers:['صحيح','خطأ'],correct:1,isTF:true,skill:'البنوك المدينة'}
-  ],
-  5: [
-    {q:'القيد الأول في دفاتر البنك المركزي هو',answers:['من مذكورين (البنوك المدينة) / إلى غرفة المقاصة','من حـ/ غرفة المقاصة / إلى مذكورين (البنوك الدائنة)','من البنوك الدائنة / إلى البنك المركزي','من البنك المركزي / إلى البنوك المدينة'],correct:1,skill:'قيد البنك المركزي الأول'},
-    {q:'القيد الثاني في دفاتر البنك المركزي هو',answers:['من حـ/ غرفة المقاصة / إلى مذكورين (البنوك الدائنة)','من مذكورين (البنوك المدينة) / إلى حـ/ غرفة المقاصة','من البنك المركزي / إلى البنوك المدينة','من البنوك الدائنة / إلى غرفة المقاصة'],correct:1,skill:'قيد البنك المركزي الثاني'},
-    {q:'في القيد الأول للبنك المركزي، الحسابات الدائنة هي',answers:['غرفة المقاصة','البنوك الدائنة','البنوك المدينة','البنك المركزي'],correct:1,skill:'البنوك الدائنة'},
-    {q:'في القيد الثاني للبنك المركزي، الحسابات المدينة هي',answers:['غرفة المقاصة','البنوك الدائنة','البنوك المدينة','البنك المركزي'],correct:2,skill:'البنوك المدينة'},
-    {q:'الحساب المشترك بين القيدين في البنك المركزي هو',answers:['البنوك الدائنة','البنوك المدينة','غرفة المقاصة','البنك المركزي'],correct:2,skill:'غرفة المقاصة'},
-    {q:'صحيح أم خطأ: في القيد الأول للبنك المركزي، غرفة المقاصة مدينة',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'قيد البنك المركزي الأول'},
-    {q:'صحيح أم خطأ: في القيد الثاني للبنك المركزي، غرفة المقاصة دائنة',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'قيد البنك المركزي الثاني'}
-  ]
-};
+const TRAINING_QUESTIONS = [
+  {id:'t1',lessonId:1,type:'mcq',q:'ما هي غرفة المقاصة؟',options:['إدارة تابعة للبنك المركزي لتسوية الشيكات','بنك تجاري عادي','شركة خاصة لتحصيل الديون','قسم في البنك التجاري'],answer:0},
+  {id:'t2',lessonId:1,type:'mcq',q:'ما هي أهم وظائف غرفة المقاصة؟',options:['تسوية الشيكات والأوراق المالية بين البنوك','إقراض العملاء','فتح حسابات جديدة','طباعة العملة'],answer:0},
+  {id:'t3',lessonId:1,type:'tf',q:'غرفة المقاصة تخضع لإشراف البنك المركزي',answer:true},
+  {id:'t4',lessonId:1,type:'mcq',q:'من الأطراف المشاركة في المقاصة؟',options:['البنوك التجارية فقط','البنوك التجارية والبنك المركزي','العملاء فقط','شركات التأمين'],answer:1},
+  {id:'t5',lessonId:1,type:'tf',q:'المقاصة الإلكترونية لا تستخدم في النظام المصرفي الحديث',answer:false},
+  {id:'t6',lessonId:1,type:'mcq',q:'تتم تسوية المقاصة في:',options:['نهاية كل أسبوع','نهاية كل شهر','يومياً','سنوياً'],answer:2},
+  {id:'t7',lessonId:1,type:'mcq',q:'صافي الموقف لبنك يعني:',options:['الفرق بين الشيكات المرسلة والمستلمة','إجمالي الشيكات','عدد العملاء','رأس المال'],answer:0},
 
-// ===== TEST QUESTIONS (25) =====
+  {id:'t8',lessonId:2,type:'mcq',q:'عند إرسال شيكات للمقاصة، يتم:',options:['خصم حساب العملاء وإضافة حساب المقاصة','خصم حساب المقاصة وإضافة العملاء','خصم البنك المركزي','لا شيء مما سبق'],answer:0},
+  {id:'t9',lessonId:2,type:'mcq',q:'عند استلام شيكات من المقاصة على البنك، يتم:',options:['خصم حساب العملاء وإضافة المقاصة','خصم المقاصة وإضافة العملاء','خصم البنك المركزي','إضافة البنك المركزي'],answer:1},
+  {id:'t10',lessonId:2,type:'tf',q:'حساب المقاصة هو حساب وسيط يتم إغلاقه نهاية الجلسة',answer:true},
+  {id:'t11',lessonId:2,type:'mcq',q:'إذا أرسل البنك شيكات بمبلغ 100,000 ج للمقاصة، القيد هو:',options:['100,000 من ح/المقاصة - 100,000 إلى ح/العملاء','100,000 من ح/العملاء - 100,000 إلى ح/المقاصة','100,000 من ح/البنك المركزي - 100,000 إلى ح/المقاصة','100,000 من ح/العملاء - 100,000 إلى ح/البنك المركزي'],answer:0},
+  {id:'t12',lessonId:2,type:'tf',q:'يتم إثبات مصروفات المقاصة في دفاتر البنك التجاري',answer:true},
+  {id:'t13',lessonId:2,type:'mcq',q:'في نهاية جلسة المقاصة، حساب المقاصة:',options:['يقفل ويظهر الفرق','يبقى مفتوحاً','يحول للبنك المركزي','يحذف'],answer:0},
+  {id:'t14',lessonId:2,type:'mcq',q:'يتم تسوية حساب المقاصة مع:',options:['البنك المركزي','العملاء','البنوك الأخرى','غرفة المقاصة'],answer:0},
+
+  {id:'t15',lessonId:3,type:'mcq',q:'في دفاتر غرفة المقاصة، البنوك المدينة:',options:['تظهر في الجانب المدين','تظهر في الجانب الدائن','لا تظهر','تظهر في كلا الجانبين'],answer:0},
+  {id:'t16',lessonId:3,type:'tf',q:'مجموع البنوك المدينة يجب أن يساوي مجموع البنوك الدائنة في غرفة المقاصة',answer:true},
+  {id:'t17',lessonId:3,type:'mcq',q:'غرفة المقاصة تسجل القيود من منظور:',options:['غرفة المقاصة نفسها','البنك التجاري','البنك المركزي','العميل'],answer:0},
+  {id:'t18',lessonId:3,type:'mcq',q:'إذا كان بنك أ دائن وبنك ب مدين، القيد في غرفة المقاصة:',options:['من ح/بنك ب إلى ح/بنك أ','من ح/بنك أ إلى ح/بنك ب','من ح/البنك المركزي إلى ح/بنك أ','من ح/بنك أ إلى ح/البنك المركزي'],answer:0},
+  {id:'t19',lessonId:3,type:'tf',q:'غرفة المقاصة ترسل نتائج التسوية للبنك المركزي',answer:true},
+  {id:'t20',lessonId:3,type:'mcq',q:'البنك الدائن في غرفة المقاصة يعني:',options:['له حق لدى البنوك الأخرى','عليه دين للبنوك الأخرى','مدين للبنك المركزي','لا شيء'],answer:0},
+  {id:'t21',lessonId:3,type:'mcq',q:'يتم إعداد كشف التسوية في:',options:['غرفة المقاصة','البنك التجاري','البنك المركزي','جميع ما سبق'],answer:0},
+
+  {id:'t22',lessonId:4,type:'tf',q:'البنك المركزي يعدل أرصدة البنوك التجارية بناءً على نتائج المقاصة',answer:true},
+  {id:'t23',lessonId:4,type:'mcq',q:'البنك المركزي يخصم البنوك:',options:['المدينة','الدائنة','جميع البنوك','لا يخصم'],answer:0},
+  {id:'t24',lessonId:4,type:'mcq',q:'عمولة المقاصة تثبت في دفاتر:',options:['البنك المركزي','البنك التجاري','غرفة المقاصة','العميل'],answer:0},
+  {id:'t25',lessonId:4,type:'mcq',q:'عند تعديل أرصدة البنوك، يتم إضافة:',options:['البنوك الدائنة','البنوك المدينة','جميع البنوك','العملاء'],answer:0},
+  {id:'t26',lessonId:4,type:'tf',q:'عمولة المقاصة تعتبر إيراداً للبنك المركزي',answer:true},
+  {id:'t27',lessonId:4,type:'mcq',q:'يتم تعديل أرصدة البنوك في:',options:['الحسابات الجارية للبنوك','حسابات العملاء','حسابات القروض','حسابات الودائع'],answer:0},
+  {id:'t28',lessonId:4,type:'mcq',q:'البنك المركزي يستلم نتائج المقاصة من:',options:['غرفة المقاصة','البنوك التجارية','العملاء','مدير البنك'],answer:0}
+];
+
 const TEST_QUESTIONS = [
-  {q:'غرفة المقاصة هي مكان بالبنك المركزي المصري',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'مفهوم غرفة المقاصة'},
-  {q:'من أطراف عملية المقاصة',answers:['البنوك وغرفة المقاصة فقط','البنوك وغرفة المقاصة والبنك المركزي','البنك المركزي والبنوك فقط','غرفة المقاصة والبنك المركزي فقط'],correct:1,skill:'أطراف المقاصة'},
-  {q:'يتم تبادل الشيكات في غرفة المقاصة بواسطة مندوبي البنوك',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'آلية عمل المقاصة'},
-  {q:'تتم تسوية المقاصة عن طريق حسابات البنوك لدى',answers:['البنوك التجارية','البنك المركزي','غرفة المقاصة','وزارة المالية'],correct:1,skill:'التسوية'},
-  {q:'يقوم قسم الحسابات الجارية بتجميع الشيكات وفرزها حسب البنك المسحوب عليه',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'خطوات المقاصة'},
-  {q:'يتم أخذ مرفقات للشيكات من',answers:['أصل واحد','أصل وصورة','أصل وصورتين','صورتين فقط'],correct:2,skill:'المرفقات'},
-  {q:'القيد الأول عند استلام الشيكات من العميل: من حـ/ شيكات للتحصيل / إلى حـ/ مودعي شيكات للتحصيل',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'قيد استلام الشيكات'},
-  {q:'قيد إرسال الشيكات لغرفة المقاصة: من حـ/ غرفة المقاصة / إلى حـ/ شيكات للتحصيل',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'قيد إرسال الشيكات'},
-  {q:'يتم إرسال الشيكات المقبولة فقط إلى غرفة المقاصة',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'إرسال الشيكات'},
-  {q:'عند إثبات الشيكات المحصلة، الحسابات الدائنة هي',answers:['شيكات للتحصيل فقط','مودعي شيكات للتحصيل فقط','عمولة تحصيل والحسابات الجارية','غرفة المقاصة فقط'],correct:2,skill:'إثبات التحصيل'},
-  {q:'قيد إثبات الشيكات المرفوضة: من حـ/ مودعي شيكات للتحصيل / إلى حـ/ شيكات للتحصيل',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'الشيكات المرفوضة'},
-  {q:'قيد خصم شيكات مسحوبة على عملاء البنك: من حـ/ الحسابات الجارية الدائنة / إلى حـ/ غرفة المقاصة',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'خصم الشيكات'},
-  {q:'نتيجة المقاصة لصالح البنك: قيمة الشيكات لصالحه أكبر من قيمة الشيكات عليه',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'نتيجة المقاصة'},
-  {q:'قيد التسوية لصالح البنك: من حـ/ البنك المركزي / إلى حـ/ غرفة المقاصة',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'تسوية لصالح البنك'},
-  {q:'قيد التسوية في غير صالح البنك: من حـ/ غرفة المقاصة / إلى حـ/ البنك المركزي',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'تسوية في غير صالح البنك'},
-  {q:'القيد الأول في غرفة المقاصة: من مذكورين (البنوك المدينة) / إلى مذكورين (البنوك الدائنة)',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'قيد غرفة المقاصة الأول'},
-  {q:'القيد الثاني في غرفة المقاصة: من حـ/ البنك المركزي / إلى مذكورين (البنوك المدينة)',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'قيد غرفة المقاصة الثاني'},
-  {q:'القيد الثالث في غرفة المقاصة: من مذكورين (البنوك الدائنة) / إلى حـ/ البنك المركزي',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'قيد غرفة المقاصة الثالث'},
-  {q:'محاسبة غرفة المقاصة تتم في نهاية',answers:['كل أسبوع','كل شهر','كل يوم','كل سنة'],correct:2,skill:'توقيت المحاسبة'},
-  {q:'القيد الأول في دفاتر البنك المركزي: من حـ/ غرفة المقاصة / إلى مذكورين (البنوك الدائنة)',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'قيد البنك المركزي الأول'},
-  {q:'القيد الثاني في دفاتر البنك المركزي: من مذكورين (البنوك المدينة) / إلى حـ/ غرفة المقاصة',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'قيد البنك المركزي الثاني'},
-  {q:'في القيد الأول للبنك المركزي، الحساب المدين هو',answers:['البنوك الدائنة','البنوك المدينة','غرفة المقاصة','البنك المركزي'],correct:2,skill:'قيد البنك المركزي الأول'},
-  {q:'في القيد الثاني للبنك المركزي، الحساب الدائن هو',answers:['البنوك الدائنة','غرفة المقاصة','البنوك المدينة','البنك المركزي'],correct:1,skill:'قيد البنك المركزي الثاني'},
-  {q:'صحيح أم خطأ: البنوك المشتركة في المقاصة هي أحد أطراف عملية المقاصة',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'أطراف المقاصة'},
-  {q:'صحيح أم خطأ: غرفة المقاصة هي الحساب المشترك بين قيدي البنك المركزي',answers:['خطأ','صحيح'],correct:1,isTF:true,skill:'غرفة المقاصة'}
+  {id:'q1',type:'mcq',q:'غرفة المقاصة تتبع:',options:['البنك المركزي','البنك التجاري','وزارة المالية','هيئة مستقلة'],answer:0},
+  {id:'q2',type:'mcq',q:'الهدف الرئيسي من إنشاء غرفة المقاصة هو:',options:['تنظيم تبادل الشيكات بين البنوك','إصدار العملة','مراقبة الصرافين','تمويل المشاريع'],answer:0},
+  {id:'q3',type:'tf',q:'المقاصة تتم فقط للشيكات الورقية',answer:false},
+  {id:'q4',type:'mcq',q:'تتم تسوية المقاصة يومياً في:',options:['موعد محدد','أي وقت','نهاية الأسبوع','مرة شهرياً'],answer:0},
+  {id:'q5',type:'mcq',q:'صافي المديونية لبنك يعني:',options:['ما عليه دفعه للبنوك الأخرى','ما له لدى البنوك الأخرى','رأس ماله','أرباحه'],answer:0},
+  {id:'q6',type:'tf',q:'البنوك ملزمة بالمشاركة في غرفة المقاصة',answer:true},
+  {id:'q7',type:'mcq',q:'حساب المقاصة في البنك التجاري يعتبر:',options:['حساب وسيط','حساب نهائي','حساب عميل','حساب استثمار'],answer:0},
+  {id:'q8',type:'mcq',q:'عند إرسال شيكات للمقاصة، حساب المقاصة يكون:',options:['دائن','مدين','متساوي','مقفل'],answer:0},
+  {id:'q9',type:'tf',q:'عند استلام شيكات من المقاصة، حساب العملاء يكون مدين',answer:true},
+  {id:'q10',type:'mcq',q:'في دفاتر البنك التجاري، يتم إغلاق حساب المقاصة في:',options:['نهاية كل جلسة مقاصة','نهاية الشهر','نهاية السنة','لا يغلق'],answer:0},
+  {id:'q11',type:'mcq',q:'البنك المركزي يعدل أرصدة البنوك بناءً على:',options:['نتائج المقاصة','أرباح البنوك','ودائع العملاء','القروض'],answer:0},
+  {id:'q12',type:'tf',q:'عمولة المقاصة تخصم من البنوك المدينة',answer:true},
+  {id:'q13',type:'mcq',q:'في دفاتر غرفة المقاصة، تسجل البنوك الدائنة في:',options:['الجانب الدائن','الجانب المدين','كلا الجانبين','خارج الدفاتر'],answer:0},
+  {id:'q14',type:'mcq',q:'غرفة المقاصة ترسل النتائج إلى:',options:['البنك المركزي','البنوك التجارية','وزارة المالية','جميع ما سبق'],answer:0},
+  {id:'q15',type:'tf',q:'صافي المركز الدائن لبنك يعني أن له حقاً لدى البنوك الأخرى',answer:true},
+  {id:'q16',type:'mcq',q:'يتم خصم البنوك المدينة من:',options:['الحساب الجاري لدى البنك المركزي','حساب العملاء','حساب القروض','حساب الودائع'],answer:0},
+  {id:'q17',type:'mcq',q:'عند تعديل أرصدة البنوك في البنك المركزي، البنك الدائن:',options:['تضاف له القيمة','تخصم منه القيمة','لا يتأثر','تضاف للبنك المركزي'],answer:0},
+  {id:'q18',type:'tf',q:'غرفة المقاصة هي نفسها البنك المركزي',answer:false},
+  {id:'q19',type:'mcq',q:'المقاصة الإلكترونية تستخدم:',options:['صور الشيكات إلكترونياً','الشيكات الورقية','النقد','العملات الأجنبية'],answer:0},
+  {id:'q20',type:'mcq',q:'الهدف من المقاصة الإلكترونية:',options:['تسريع عملية التسوية','إلغاء الشيكات','تقليل العمولات','زيادة الفوائد'],answer:0},
+  {id:'q21',type:'tf',q:'يمكن للبنك الانسحاب من غرفة المقاصة متى شاء',answer:false},
+  {id:'q22',type:'mcq',q:'إثبات عمولة المقاصة يتم في:',options:['البنك المركزي','البنك التجاري','غرفة المقاصة','العميل'],answer:0},
+  {id:'q23',type:'mcq',q:'أطراف عملية المقاصة هم:',options:['البنوك + البنك المركزي','العملاء فقط','المودعون فقط','المقترضون فقط'],answer:0},
+  {id:'q24',type:'tf',q:'يتم تسوية الفروق في غرفة المقاصة من خلال حساب تسوية المقاصة',answer:true},
+  {id:'q25',type:'mcq',q:'الجهة الرقابية على غرفة المقاصة هي:',options:['البنك المركزي','وزارة المالية','هيئة الرقابة المالية','مجلس الوزراء'],answer:0}
 ];
 
-// ===== APP STATE =====
-let state = {
-  currentStudent: null,
-  currentScreen: 'welcome',
-  currentLesson: null,
-  trainingIndex: 0,
-  trainingAnswers: {},
-  testIndex: 0,
-  testAnswers: {},
-  testTimer: null,
-  testSeconds: 0,
-  isAdmin: false,
-  adminPassword: 'admin123'
-};
+const ACHIEVEMENTS = [
+  {id:'a1',title:'بداية التعلم',icon:'🎯',desc:'أكمل أول درس',check:s=>s.lessonsCompleted>=1},
+  {id:'a2',title:'مجتهد',icon:'💪',desc:'أكمل 3 دروس',check:s=>s.lessonsCompleted>=3},
+  {id:'a3',title:'باحث عن المعرفة',icon:'🔍',desc:'أكمل جميع الدروس',check:s=>s.lessonsCompleted>=4},
+  {id:'a4',title:'متدرب نشيط',icon:'📝',desc:'أكمل تدريباً كاملاً',check:s=>s.trainingCompleted>=1},
+  {id:'a5',title:'ناجح',icon:'✅',desc:'اجتاز الاختبار',check:s=>s.testPassed},
+  {id:'a6',title:'متفوق',icon:'⭐',desc:'حصل على 90% فأكثر في الاختبار',check:s=>s.bestScore>=90},
+  {id:'a7',title:'محترف',icon:'🏆',desc:'وصل إلى مستوى محترف',check:s=>s.level>=4},
+  {id:'a8',title:'خبير المقاصة',icon:'🎓',desc:'أكمل كل شيء (دروس + تدريبات + اختبار)',check:s=>s.lessonsCompleted>=4&&s.trainingCompleted>=4&&s.testPassed}
+];
 
-// ===== UTILITY FUNCTIONS =====
-function $(id){return document.getElementById(id)}
-function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');state.currentScreen=id;updateHeader()}
-function shuffle(a){const arr=[...a];for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
-function toast(msg,type='info'){const t=$('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.classList.remove('show'),3000)}
+const LEVELS = [
+  {name:'مبتدئ',icon:'🌱',minXp:0},
+  {name:'متعلم',icon:'📖',minXp:100},
+  {name:'متقدم',icon:'🚀',minXp:250},
+  {name:'محترف',icon:'🏆',minXp:500}
+];
 
-function getLevel(xp){
-  let lvl=LEVELS[0];
-  for(const l of LEVELS){if(xp>=l.minXP)lvl=l}
-  return lvl;
+// ======================== STATE ========================
+function getState(key,def){
+  try{const d=localStorage.getItem('clearing_'+key);return d?JSON.parse(d):def}catch{return def}
+}
+function setState(key,val){
+  try{localStorage.setItem('clearing_'+key,JSON.stringify(val))}catch(e){console.error('localStorage error',e)}
+}
+function getStudent(){return getState('student','')}
+function getXp(){return getState('xp',0)}
+function getLevel(){return getState('level',1)}
+function getLessonsCompleted(){return getState('lessonsCompleted',[])}
+function getTrainingCompleted(){return getState('trainingCompleted',[])}
+function getTestResult(){return getState('testResult',null)}
+function getAdminPassword(){return getState('adminPassword','admin1234')}
+function getCertThreshold(){return getState('certThreshold',70)}
+function getStudents(){return getState('students',{})}
+
+function calcLevel(xp){
+  let l=1;
+  for(let i=LEVELS.length-1;i>=0;i--){if(xp>=LEVELS[i].minXp){l=i+1;break}}
+  return l;
 }
 
-// ===== DATABASE OPERATIONS =====
-async function initDB(){
-  try{await db.open()}catch(e){}
-  let pwd=await db.settings.get('adminPassword');
-  if(!pwd){await db.settings.put({key:'adminPassword',value:'admin123'},1)}
-  let thresh=await db.settings.get('certThreshold');
-  if(!thresh){await db.settings.put({key:'certThreshold',value:70},2)}
-}
-
-async function getStudent(name){
-  return await db.students.where('name').equals(name).first();
-}
-
-async function createStudent(name){
-  const id=await db.students.add({name,xp:0,created:new Date().toISOString()});
-  return {id,name,xp:0};
-}
-
-async function getProgress(studentId){
-  return await db.progress.where('studentId').equals(studentId).toArray();
-}
-
-async function saveProgress(studentId,lessonId,status){
-  let existing=await db.progress.where({studentId,lessonId}).first();
-  if(existing){
-    await db.progress.update(existing.id,{status,updated:new Date().toISOString()});
-  }else{
-    await db.progress.add({studentId,lessonId,status,created:new Date().toISOString()});
-  }
-}
-
-async function addXP(studentId,xp){
-  const student=await db.students.get(studentId);
-  if(student){
-    const newXP=(student.xp||0)+xp;
-    await db.students.update(studentId,{xp:newXP});
-    // update leaderboard
-    let lb=await db.leaderboard.where('studentId').equals(studentId).first();
-    if(lb){
-      await db.leaderboard.update(lb.id,{xp:newXP,name:student.name});
-    }else{
-      await db.leaderboard.add({studentId,xp:newXP,name:student.name});
-    }
-    return newXP;
-  }
-  return 0;
-}
-
-// ===== WELCOME =====
-$('btn-start-learning').addEventListener('click', async function(){
-  const name=$('student-name-input').value.trim();
-  if(!name){$('student-name-input').classList.add('error');setTimeout(()=>$('student-name-input').classList.remove('error'),500);toast('الرجاء إدخال اسم الطالب','error');return}
-  let student=await getStudent(name);
-  if(!student){student=await createStudent(name)}
-  state.currentStudent=student;
-  localStorage.setItem('clearing_student_name',name);
+function addXp(amount){
+  let xp=getXp()+amount;
+  setState('xp',xp);
+  let newLevel=calcLevel(xp);
+  let oldLevel=getLevel();
+  setState('level',newLevel);
+  if(newLevel>oldLevel)showToast(`🎉 ترقية! وصلت لمستوى ${LEVELS[newLevel-1].name}`,'success');
   updateHeader();
-  showScreen('screen-lessons');
-  renderLessons();
-  toast('مرحباً '+name+'!','success');
-});
+  checkAchievements();
+  return xp;
+}
 
-$('student-name-input').addEventListener('keydown',function(e){
-  if(e.key==='Enter'){$('btn-start-learning').click()}
-});
+function checkAchievements(){
+  let s={
+    lessonsCompleted:getLessonsCompleted().length,
+    trainingCompleted:getTrainingCompleted().length,
+    testPassed:getTestResult()&&getTestResult().passed,
+    bestScore:getTestResult()?getTestResult().score:0,
+    level:getLevel()
+  };
+  let unlocked=getState('achievements',[]);
+  let changed=false;
+  ACHIEVEMENTS.forEach(a=>{
+    if(!unlocked.includes(a.id)&&a.check(s)){unlocked.push(a.id);changed=true;showToast(`🏅 إنجاز جديد: ${a.icon} ${a.title}`,'success')}
+  });
+  if(changed)setState('achievements',unlocked);
+}
 
-// ===== HEADER =====
+// ======================== TOAST ========================
+function showToast(msg,type='info'){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className='toast'+(type?' '+type:'');
+  t.innerHTML=msg;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity 0.3s';setTimeout(()=>t.remove(),300)},3000);
+}
+
+// ======================== MODAL ========================
+function showModal(html){
+  document.getElementById('modal-content').innerHTML=html;
+  document.getElementById('modal-overlay').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('show');
+}
+
+// ======================== NAVIGATION ========================
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById(page);
+  if(el)el.classList.add('active');
+  if(page!=='welcome')document.getElementById('app-header').style.display='block';
+  else document.getElementById('app-header').style.display='none';
+  window.scrollTo(0,0);
+  if(page==='lessons')renderLessons();
+  else if(page==='leaderboard')renderLeaderboard();
+  if(page!=='welcome')updateHeader();
+}
+
 function updateHeader(){
-  const s=state.currentStudent;
-  const hs=$('header-student');const hx=$('header-xp');const hl=$('header-level');
-  if(s){
-    hs.style.display='inline';hs.textContent=s.name;
-    hx.style.display='inline';hx.textContent='⭐ XP: '+(s.xp||0);
-    const lvl=getLevel(s.xp||0);hl.style.display='inline';hl.textContent=lvl.emoji+' '+lvl.name;
-  }else{
-    hs.style.display='none';hx.style.display='none';hl.style.display='none';
-  }
+  const name=getStudent();
+  const xp=getXp();
+  const levelIdx=getLevel()-1;
+  const lvl=LEVELS[levelIdx]||LEVELS[0];
+  document.getElementById('header-name').textContent=name||'طالب';
+  document.getElementById('header-xp').textContent=xp;
+  const el=document.getElementById('header-level');
+  el.innerHTML=`<span class="level-badge ${['mubtadi','mutaelem','mutaqadim','muhtarif'][levelIdx]||'mubtadi'}">${lvl.icon} ${lvl.name}</span>`;
 }
 
-// ===== SIDEBAR =====
-$('header-menu-btn').addEventListener('click',function(){$('sidebar').classList.add('open');$('overlay').classList.add('show')});
-$('sidebar-close').addEventListener('click',function(){$('sidebar').classList.remove('open');$('overlay').classList.remove('show')});
-$('overlay').addEventListener('click',function(){$('sidebar').classList.remove('open');$('overlay').classList.remove('show')});
-document.querySelectorAll('.sidebar-menu a').forEach(a=>{
-  a.addEventListener('click',function(e){
-    e.preventDefault();
-    $('sidebar').classList.remove('open');$('overlay').classList.remove('show');
-    const screen=this.dataset.screen;
-    if(screen==='admin'){showAdminLogin();return}
-    if(!state.currentStudent&&screen!=='welcome'){toast('الرجاء تسجيل الدخول أولاً','error');showScreen('screen-welcome');return}
-    showScreen('screen-'+screen);
-    if(screen==='lessons')renderLessons();
-    if(screen==='leaderboard')renderLeaderboard();
-    if(screen==='certificates')renderCertificatesList();
-    if(screen==='test')resetTestView();
-  });
-});
-$('header-admin-btn').addEventListener('click',function(){showAdminLogin()});
+// ======================== WELCOME ========================
+function startLearning(){
+  const name=document.getElementById('student-name-input').value.trim();
+  if(!name){showToast('⚠️ الرجاء إدخال اسم الطالب','error');return}
+  setState('student',name);
+  updateHeader();
+  navigate('lessons');
+  showToast(`👋 مرحباً ${name}!`,'success');
+}
 
-// ===== LESSONS =====
-async function renderLessons(){
-  const container=$('lesson-cards');container.innerHTML='';
-  for(let i=0;i<LESSONS.length;i++){
-    const l=LESSONS[i];
-    const prog=state.currentStudent?await db.progress.where({studentId:state.currentStudent.id,lessonId:l.id}).first():null;
-    const status=prog?prog.status:'locked';
-    const isFirst=i===0;
-    const canAccess=status==='completed'||status==='in-progress'||isFirst||(i>0&&await checkPrevLesson(i));
-    const card=document.createElement('div');
-    card.className='lesson-card'+(status==='completed'?' completed':'')+(canAccess?'':' locked');
-    card.innerHTML=`
-      <div class="lesson-num">${l.id}</div>
-      <div class="lesson-icon">${l.icon}</div>
-      <h3>${l.title}</h3>
-      <p>${l.summary}</p>
-      <div class="lesson-status">
-        <span class="status-dot ${status}"></span>
-        ${status==='completed'?'مكتمل ✓':status==='in-progress'?'قيد التقدم':'غير متاح'}
+// ======================== LESSONS ========================
+function renderLessons(){
+  const container=document.getElementById('lessons-list');
+  const completed=getLessonsCompleted();
+  const allDone=completed.length>=LESSONS.length;
+  const cert=getState('certificate',null);
+  let html=`
+    <div class="flex-between flex-wrap gap-10 mb-10">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ${allDone?'btn-success':'btn-outline'} btn-sm" onclick="startTest()" ${!allDone?'title=\\"يجب إكمال جميع الدروس أولاً\\"':''}>📝 الاختبار النهائي</button>
+        ${cert?`<button class="btn btn-outline btn-sm" onclick="showCertificate()">📜 شهادتي</button>`:''}
+      </div>
+      <span style="font-size:13px;color:var(--text-light)">✅ ${completed.length}/${LESSONS.length} دروس</span>
+    </div>`;
+  LESSONS.forEach(l=>{
+    const done=completed.includes(l.id);
+    html+=`
+      <div class="lesson-card" onclick="openLesson(${l.id})">
+        <div class="lesson-num">${l.id}</div>
+        <div class="lesson-info">
+          <h3>${l.title}</h3>
+          <p>${l.desc}</p>
+        </div>
+        <div class="lesson-status">${done?'✅':'📖'}</div>
       </div>`;
-    if(canAccess){
-      card.addEventListener('click',()=>openLesson(l.id));
-    }else{
-      card.title='يجب إكمال الدروس السابقة أولاً';
-    }
-    container.appendChild(card);
-  }
-}
-
-async function checkPrevLesson(index){
-  if(index===0)return true;
-  const prev=LESSONS[index-1];
-  const prog=await db.progress.where({studentId:state.currentStudent.id,lessonId:prev.id}).first();
-  return prog&&(prog.status==='completed'||prog.status==='in-progress');
-}
-
-async function openLesson(id){
-  const lesson=LESSONS.find(l=>l.id===id);
-  if(!lesson)return;
-  state.currentLesson=lesson;
-  await saveProgress(state.currentStudent.id,id,'in-progress');
-  const screen=$('screen-lesson');
-  const content=$('lesson-content');
-  let html=`<div class="lesson-content"><h2>${lesson.icon} ${lesson.title}</h2>`;
-  html+=`<div class="lesson-section"><h3>🎯 أهداف الدرس</h3><ul>`;
-  lesson.objectives.forEach(o=>{html+=`<li>${o}</li>`});
-  html+=`</ul></div>`;
-  lesson.sections.forEach(s=>{
-    html+=`<div class="lesson-section"><h3>${s.title}</h3>${s.content}</div>`;
   });
-  if(lesson.rules&&lesson.rules.length){
-    html+=`<div class="lesson-section"><h3>📋 القوانين والقواعد</h3><ul>`;
-    lesson.rules.forEach(r=>{html+=`<li>${r}</li>`});
-    html+=`</ul></div>`;
-  }
-  if(lesson.solvedExamples&&lesson.solvedExamples.length){
-    html+=`<div class="lesson-section"><h3>✅ أمثلة محلولة</h3>`;
-    lesson.solvedExamples.forEach(e=>{
-      html+=`<div class="example"><strong>${e.question}</strong><p style="margin-top:8px;color:var(--success);font-weight:600;">الحل: ${e.answer}</p></div>`;
-    });
-    html+=`</div>`;
-  }
-  if(lesson.commonMistakes&&lesson.commonMistakes.length){
-    html+=`<div class="lesson-section"><h3>⚠️ أخطاء شائعة</h3><ul>`;
-    lesson.commonMistakes.forEach(m=>{html+=`<li>${m}</li>`});
-    html+=`</ul></div>`;
-  }
-  // Quick questions
-  if(TRAINING_QUESTIONS[id]){
-    html+=`<div class="lesson-section"><h3>⚡ أسئلة سريعة</h3><div class="quick-questions">`;
-    const qs=TRAINING_QUESTIONS[id].slice(0,3);
-    qs.forEach((q,qi)=>{
-      html+=`<div class="quick-q"><p>س${qi+1}: ${q.q}</p><div class="q-answers" data-q="${id}-${qi}">`;
-      q.answers.forEach((a,ai)=>{
-        html+=`<button data-ai="${ai}">${a}</button>`;
-      });
-      html+=`</div><div class="q-feedback" id="qf-${id}-${qi}"></div></div>`;
-    });
-    html+=`</div></div>`;
-  }
-  // Progress bar
-  let pct=0;
-  const prog=await db.progress.where({studentId:state.currentStudent.id,lessonId:id}).first();
-  if(prog&&prog.status==='completed')pct=100;
-  html+=`<div class="lesson-section"><h3>📊 شريط التقدم</h3><div class="progress-bar"><div class="progress" style="width:${pct}%"></div></div><p style="text-align:center;font-size:0.85rem;color:var(--text-light);">${pct}% مكتمل</p></div>`;
-  html+=`<div class="lesson-actions">
-    <button class="btn-secondary" onclick="showScreen('screen-lessons')">↩ العودة للدروس</button>
-    <button class="btn-primary" onclick="startTraining(${id})">📝 بدء التدريب</button>
-  </div></div>`;
-  content.innerHTML=html;
-  // Quick question handlers
-  content.querySelectorAll('.q-answers').forEach(el=>{
-    el.querySelectorAll('button').forEach(btn=>{
-      btn.addEventListener('click',function(){
-        const parent=this.closest('.q-answers');
-        const idx=parseInt(this.dataset.ai);
-        const key=parent.dataset.q;
-        const parts=key.split('-');
-        const lid=parseInt(parts[0]),qidx=parseInt(parts[1]);
-        const q=TRAINING_QUESTIONS[lid][qidx];
-        parent.querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.remove('selected','correct','wrong')});
-        const fb=$('qf-'+key);
-        if(idx===q.correct){
-          this.classList.add('correct');fb.textContent='✓ إجابة صحيحة!';fb.className='q-feedback show correct';
-        }else{
-          this.classList.add('wrong');
-          parent.querySelectorAll('button')[q.correct].classList.add('correct');
-          fb.textContent='✗ إجابة خاطئة. الإجابة الصحيحة: '+q.answers[q.correct];fb.className='q-feedback show wrong';
-        }
-      });
-    });
-  });
-  $('btn-back-lessons').style.display='block';
-  showScreen('screen-lesson');
+  container.innerHTML=html;
 }
 
-$('btn-back-lessons').addEventListener('click',function(){showScreen('screen-lessons');renderLessons()});
+function openLesson(id){
+  const l=LESSONS.find(x=>x.id===id);
+  if(!l)return;
+  document.getElementById('lesson-detail-header').innerHTML=`
+    <h2>📖 ${l.title}</h2>
+    <p class="text-muted">${l.desc}</p>`;
+  
+  const tabs=['📚 الأهداف','📋 الشرح','📌 القواعد','📝 أمثلة محلولة','⚠️ أخطاء شائعة'];
+  const tabIds=['objectives','steps','rules','examples','mistakes'];
+  let tabHtml='',contentHtml='';
+  tabs.forEach((t,i)=>{
+    tabHtml+=`<button class="tab-btn ${i===0?'active':''}" onclick="switchTab(${i},${id})">${t}</button>`;
+  });
+  tabHtml+=`<button class="tab-btn" onclick="startTraining(${id})" style="color:var(--success);margin-right:auto">📝 تدريب على هذا الدرس</button>`;
+  document.getElementById('detail-tabs').innerHTML=tabHtml;
+  
+  let contents=[];
+  contents[0]=`<ul>${l.objectives.map(o=>`<li>${o}</li>`).join('')}</ul>`;
+  contents[1]=l.steps.map(s=>`
+    <div class="content-block">
+      <h4>📌 ${s.title}</h4>
+      <p>${s.content}</p>
+    </div>`).join('');
+  contents[2]=l.rules.map(r=>`
+    <div class="rule-box">
+      <div class="r-title">📌 قاعدة</div>
+      <p>${r}</p>
+    </div>`).join('');
+  contents[3]=l.examples.map(e=>`
+    <div class="example-box">
+      <div class="s-title">📝 المسألة</div>
+      <p>${e.q}</p>
+      <div class="s-title" style="margin-top:8px">✅ الحل</div>
+      <p>${e.s}</p>
+    </div>`).join('');
+  contents[4]=`<ul>${l.mistakes.map(m=>`<li>⚠️ ${m}</li>`).join('')}</ul>`;
+  
+  contentHtml=`<div class="tab-content active" id="tab-content-0">${contents[0]}</div>`;
+  for(let i=1;i<contents.length;i++){
+    contentHtml+=`<div class="tab-content" id="tab-content-${i}">${contents[i]}</div>`;
+  }
+  document.getElementById('detail-content').innerHTML=contentHtml;
+  
+  // Mark lesson as completed
+  let completed=getLessonsCompleted();
+  if(!completed.includes(id)){
+    completed.push(id);
+    setState('lessonsCompleted',completed);
+    addXp(25);
+    checkAchievements();
+  }
+  
+  navigate('lesson-detail');
+}
 
-// ===== TRAINING =====
-let trainingAnswered=false;
+function switchTab(idx,lessonId){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===idx);
+  });
+  document.querySelectorAll('[id^="tab-content-"]').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('tab-content-'+idx);
+  if(el)el.classList.add('active');
+}
 
-async function startTraining(lessonId){
-  const qs=TRAINING_QUESTIONS[lessonId];
-  if(!qs||!qs.length){toast('لا توجد أسئلة تدريبية لهذا الدرس','error');return}
-  state.trainingLesson=lessonId;
-  state.trainingIndex=0;
-  state.trainingAnswers={};
-  trainingAnswered=false;
-  $('training-title').textContent=LESSONS.find(l=>l.id===lessonId).title;
-  showScreen('screen-training');
+// ======================== TRAINING ========================
+let trainingState={lessonId:null,questions:[],current:0,answers:[]};
+
+function startTraining(lessonId){
+  const qs=TRAINING_QUESTIONS.filter(q=>q.lessonId===lessonId);
+  if(qs.length===0){showToast('⚠️ لا توجد أسئلة تدريبية لهذا الدرس','warning');return}
+  trainingState={lessonId,questions:shuffle([...qs]),current:0,answers:[]};
+  navigate('training-page');
   renderTrainingQuestion();
 }
 
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
 function renderTrainingQuestion(){
-  const lessonId=state.trainingLesson;
-  const qs=TRAINING_QUESTIONS[lessonId];
-  const idx=state.trainingIndex;
-  const q=qs[idx];
-  if(!q)return;
-  const container=$('training-question');
-  const letters=['أ','ب','ج','د'];
-  let html='';
-  if(q.isTF){
-    html+=`<div class="type-badge"><span class="tf">صح/خطأ</span></div>`;
-  }else{
-    html+=`<div class="type-badge"><span class="mcq">اختيار من متعدد</span></div>`;
-  }
-  html+=`<h3 style="margin-bottom:16px;">س${idx+1}: ${q.q}</h3><div class="answers">`;
-  q.answers.forEach((a,i)=>{
-    const sel=state.trainingAnswers[idx]===i?' selected':'';
-    html+=`<div class="answer-option${sel}" data-ai="${i}">
-      <span class="answer-letter">${q.isTF?(i===0?'✗':'✓'):letters[i]}</span>
-      <span class="answer-text">${a}</span>
-    </div>`;
-  });
-  html+=`</div>`;
-  container.innerHTML=html;
-  container.querySelectorAll('.answer-option').forEach(el=>{
-    el.addEventListener('click',function(){
-      if(trainingAnswered)return;
-      container.querySelectorAll('.answer-option').forEach(o=>o.classList.remove('selected'));
-      this.classList.add('selected');
-      state.trainingAnswers[idx]=parseInt(this.dataset.ai);
+  const s=trainingState;
+  const q=s.questions[s.current];
+  if(!q){finishTraining();return}
+  document.getElementById('training-progress').textContent=`السؤال ${s.current+1} من ${s.questions.length}`;
+  document.getElementById('training-progress-bar').style.width=`${((s.current+1)/s.questions.length)*100}%`;
+  
+  const typeClass=q.type==='mcq'?'mcq':'tf';
+  const typeLabel=q.type==='mcq'?'اختيار من متعدد':'✅ صح/❌ خطأ';
+  let optionsHtml='';
+  if(q.type==='mcq'){
+    q.options.forEach((opt,i)=>{
+      const sel=s.answers[s.current]===i?'selected':'';
+      optionsHtml+=`<div class="option ${sel}" onclick="selectTrainingOption(${i})">
+        <div class="radio-circle"></div><span>${opt}</span>
+      </div>`;
     });
-  });
-  $('training-counter').textContent=`${idx+1} / ${qs.length}`;
-  $('training-prev').disabled=idx===0;
-  const isLast=idx===qs.length-1;
-  $('training-next').style.display=isLast?'none':'inline-flex';
-  $('training-submit').style.display=isLast?'inline-flex':'none';
-  $('training-progress').style.width=((idx+1)/qs.length*100)+'%';
-}
-
-$('training-prev').addEventListener('click',function(){
-  if(state.trainingIndex>0){state.trainingIndex--;trainingAnswered=false;renderTrainingQuestion()}
-});
-$('training-next').addEventListener('click',function(){
-  const qs=TRAINING_QUESTIONS[state.trainingLesson];
-  if(state.trainingIndex<qs.length-1){state.trainingIndex++;trainingAnswered=false;renderTrainingQuestion()}
-});
-$('training-submit').addEventListener('click',async function(){
-  const qs=TRAINING_QUESTIONS[state.trainingLesson];
-  let correct=0,total=qs.length;
-  for(let i=0;i<total;i++){
-    if(state.trainingAnswers[i]===qs[i].correct)correct++;
+  }else{
+    [{v:true,l:'✅ صح'},{v:false,l:'❌ خطأ'}].forEach(o=>{
+      const sel=s.answers[s.current]===o.v?'selected':'';
+      optionsHtml+=`<div class="option ${sel}" onclick="selectTrainingOption(${o.v})">
+        <div class="radio-circle"></div><span>${o.l}</span>
+      </div>`;
+    });
   }
-  const pct=Math.round(correct/total*100);
-  const xpGain=Math.round(total*5);
-  const newXP=await addXP(state.currentStudent.id,xpGain);
-  state.currentStudent.xp=newXP;
-  updateHeader();
-  await saveProgress(state.currentStudent.id,state.trainingLesson,'completed');
-  toast(`التدريب: ${correct}/${total} صحيح | +${xpGain} XP`,'success');
-  showScreen('screen-lesson');
-});
-
-// ===== TEST =====
-let testQuestions=[];
-let testTimerInterval=null;
-
-function resetTestView(){
-  $('test-start').style.display='block';
-  $('test-quiz').style.display='none';
+  
+  document.getElementById('training-content').innerHTML=`
+    <div class="question-card">
+      <div class="flex-between">
+        <span class="q-type ${typeClass}">${typeLabel}</span>
+        <span style="font-size:13px;color:var(--text-light)">📚 ${LESSONS.find(l=>l.id===s.lessonId)?.title||''}</span>
+      </div>
+      <div class="q-number">❓ السؤال ${s.current+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optionsHtml}</div>
+      <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+        ${s.current>0?`<button class="btn btn-outline btn-sm" onclick="prevTraining()">← السابق</button>`:'<span></span>'}
+        ${s.answers[s.current]!==undefined?`<button class="btn btn-primary btn-sm" onclick="nextTraining()">${s.current===s.questions.length-1?'إنهاء ✅':'التالي →'}</button>`:''}
+      </div>
+    </div>`;
 }
 
-$('btn-start-test').addEventListener('click',function(){
-  if(!state.currentStudent){toast('الرجاء تسجيل الدخول أولاً','error');return}
-  testQuestions=shuffle(TEST_QUESTIONS).slice(0,25);
-  state.testIndex=0;
-  state.testAnswers={};
-  state.testSeconds=0;
-  $('test-timer').textContent='00:00';
-  $('test-start').style.display='none';
-  $('test-quiz').style.display='block';
-  $('test-student-name').textContent='👤 '+state.currentStudent.name;
+function selectTrainingOption(idx){
+  const s=trainingState;
+  s.answers[s.current]=idx;
+  renderTrainingQuestion();
+}
+
+function prevTraining(){
+  if(trainingState.current>0){trainingState.current--;renderTrainingQuestion()}
+}
+function nextTraining(){
+  const s=trainingState;
+  if(s.answers[s.current]===undefined){showToast('⚠️ الرجاء اختيار إجابة','warning');return}
+  if(s.current===s.questions.length-1)finishTraining();
+  else{s.current++;renderTrainingQuestion()}
+}
+
+function finishTraining(){
+  const s=trainingState;
+  const correct=s.questions.filter((q,i)=>s.answers[i]===q.answer).length;
+  const total=s.questions.length;
+  const score=Math.round((correct/total)*100);
+  
+  let completed=getTrainingCompleted();
+  if(!completed.includes(s.lessonId)){
+    completed.push(s.lessonId);
+    setState('trainingCompleted',completed);
+    addXp(15);
+  }
+  
+  showToast(`📝 نتيجة التدريب: ${correct}/${total} - ${score}%`,'success');
+  
+  // Show feedback
+  let feedbackHtml=s.questions.map((q,i)=>{
+    const isCorrect=s.answers[i]===q.answer;
+    const correctAns=q.type==='mcq'?q.options[q.answer]:q.answer?'صح':'خطأ';
+    const userAns=q.type==='mcq'?q.options[s.answers[i]]:s.answers[i]?'صح':'خطأ';
+    return `<div class="card" style="padding:12px;margin-bottom:8px">
+      <div style="display:flex;align-items:flex-start;gap:8px">
+        <span>${isCorrect?'✅':'❌'}</span>
+        <div>
+          <p style="font-weight:600;margin-bottom:4px;font-size:14px">${q.q}</p>
+          <p style="font-size:12px;color:var(--text-light)">إجابتك: ${userAns} ${isCorrect?'':'| الإجابة الصحيحة: '+correctAns}</p>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  
+  showModal(`
+    <h3>📝 نتيجة التدريب</h3>
+    <div style="text-align:center;margin:15px 0;font-size:20px;font-weight:700;color:${score>=70?'var(--success)':'var(--danger)'}">
+      ${score>=70?'🎉 أحسنت!':'💪 حاول مرة أخرى'} - ${correct}/${total} (${score}%)
+    </div>
+    <div style="max-height:400px;overflow-y:auto">${feedbackHtml}</div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal();navigate('lessons')">← العودة</button>
+      <button class="btn btn-primary" onclick="closeModal();retakeTraining(${s.lessonId})">🔄 إعادة التدريب</button>
+    </div>
+  `);
+}
+
+function retakeTraining(lessonId){
+  trainingState={lessonId:null,questions:[],current:0,answers:[]};
+  startTraining(lessonId);
+}
+
+// ======================== TEST ========================
+let testState={questions:[],current:0,answers:[],timer:45*60,interval:null,started:false};
+
+function startTest(){
+  const existing=getTestResult();
+  if(existing&&existing.passed){
+    showToast('⚠️ لقد اجتزت الاختبار بالفعل!','warning');
+    return;
+  }
+  testState={
+    questions:shuffle([...TEST_QUESTIONS]).slice(0,25),
+    current:0,answers:[],timer:45*60,interval:null,started:true
+  };
+  navigate('test-page');
   renderTestQuestion();
-  if(testTimerInterval)clearInterval(testTimerInterval);
-  testTimerInterval=setInterval(()=>{
-    state.testSeconds++;
-    const m=String(Math.floor(state.testSeconds/60)).padStart(2,'0');
-    const s=String(state.testSeconds%60).padStart(2,'0');
-    $('test-timer').textContent=m+':'+s;
-  },1000);
-});
+  testState.interval=setInterval(testTimerTick,1000);
+}
+
+function testTimerTick(){
+  if(!testState.started)return;
+  testState.timer--;
+  if(testState.timer<=0){
+    clearInterval(testState.interval);
+    finishTest();
+    return;
+  }
+  const m=Math.floor(testState.timer/60);
+  const s=testState.timer%60;
+  const el=document.getElementById('test-timer');
+  if(el){
+    el.textContent=`⏱️ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    el.classList.toggle('warning',testState.timer<300);
+  }
+}
 
 function renderTestQuestion(){
-  const q=testQuestions[state.testIndex];
+  const s=testState;
+  const q=s.questions[s.current];
   if(!q)return;
-  const idx=state.testIndex;
-  const container=$('test-question');
-  const letters=['أ','ب','ج','د'];
-  let html='';
-  if(q.isTF){
-    html+=`<div class="type-badge"><span class="tf">صح/خطأ</span></div>`;
+  
+  document.getElementById('test-progress-bar').style.width=`${((s.current+1)/s.questions.length)*100}%`;
+  
+  const typeClass=q.type==='mcq'?'mcq':'tf';
+  const typeLabel=q.type==='mcq'?'اختيار من متعدد':'✅ صح/❌ خطأ';
+  let optionsHtml='';
+  if(q.type==='mcq'){
+    q.options.forEach((opt,i)=>{
+      const sel=s.answers[s.current]===i?'selected':'';
+      optionsHtml+=`<div class="option ${sel}" onclick="selectTestOption(${i})">
+        <div class="radio-circle"></div><span>${opt}</span>
+      </div>`;
+    });
   }else{
-    html+=`<div class="type-badge"><span class="mcq">اختيار من متعدد</span></div>`;
+    [{v:true,l:'✅ صح'},{v:false,l:'❌ خطأ'}].forEach(o=>{
+      const sel=s.answers[s.current]===o.v?'selected':'';
+      optionsHtml+=`<div class="option ${sel}" onclick="selectTestOption(${o.v})">
+        <div class="radio-circle"></div><span>${o.l}</span>
+      </div>`;
+    });
   }
-  html+=`<h3 style="margin-bottom:16px;">س${idx+1}: ${q.q}</h3><div class="answers">`;
-  q.answers.forEach((a,i)=>{
-    const sel=state.testAnswers[idx]===i?' selected':'';
-    html+=`<div class="answer-option${sel}" data-ai="${i}">
-      <span class="answer-letter">${q.isTF?(i===0?'✗':'✓'):letters[i]}</span>
-      <span class="answer-text">${a}</span>
+  
+  document.getElementById('test-content').innerHTML=`
+    <div class="question-card">
+      <div class="flex-between">
+        <span class="q-type ${typeClass}">${typeLabel}</span>
+        <span style="font-size:13px;color:var(--text-light)">❓ السؤال ${s.current+1} من ${s.questions.length}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optionsHtml}</div>
+      <div style="margin-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div>
+          ${s.current>0?`<button class="btn btn-outline btn-sm" onclick="prevTest()">← السابق</button>`:''}
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="testNavQuestion(${s.current-1})" ${s.current===0?'disabled':''}>←</button>
+          <span id="test-question-nav"></span>
+          <button class="btn btn-outline btn-sm" onclick="testNavQuestion(${s.current+1})" ${s.current===s.questions.length-1?'disabled':''}>→</button>
+        </div>
+        <div>
+          ${s.answers.filter(a=>a!==undefined).length===s.questions.length?`<button class="btn btn-success btn-lg" onclick="finishTest()">✅ إنهاء الاختبار</button>`:''}
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:12px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+        ${s.questions.map((q,i)=>{
+          const a=s.answers[i];
+          return `<div onclick="testNavQuestion(${i})" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;background:${a!==undefined?'var(--primary)':'var(--border)'};color:${a!==undefined?'#fff':'var(--text)'}">${i+1}</div>`;
+        }).join('')}
+      </div>
     </div>`;
+}
+
+function selectTestOption(idx){
+  testState.answers[testState.current]=idx;
+  renderTestQuestion();
+}
+
+function prevTest(){if(testState.current>0){testState.current--;renderTestQuestion()}}
+function testNavQuestion(idx){if(idx>=0&&idx<testState.questions.length){testState.current=idx;renderTestQuestion()}}
+
+function confirmExitTest(){
+  if(!testState.started)return navigate('lessons');
+  showModal(`
+    <h3>⚠️ تأكيد الخروج</h3>
+    <p style="margin:15px 0">سيتم فقدان التقدم في الاختبار. هل أنت متأكد؟</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">❌ إلغاء</button>
+      <button class="btn btn-danger" onclick="closeModal();exitTest()">🚪 خروج</button>
+    </div>
+  `);
+}
+function exitTest(){
+  clearInterval(testState.interval);
+  testState.started=false;
+  navigate('lessons');
+}
+
+function finishTest(){
+  const s=testState;
+  if(s.answers.filter(a=>a!==undefined).length!==s.questions.length){
+    showToast('⚠️ الرجاء الإجابة على جميع الأسئلة','warning');
+    return;
+  }
+  clearInterval(s.interval);
+  s.started=false;
+  
+  const correct=s.questions.filter((q,i)=>s.answers[i]===q.answer).length;
+  const total=s.questions.length;
+  const score=Math.round((correct/total)*100);
+  const timeSpent=45*60-s.timer;
+  const threshold=getCertThreshold();
+  const passed=score>=threshold;
+  
+  // Wrong questions analysis
+  const wrongQs=s.questions.filter((q,i)=>s.answers[i]!==q.answer).map((q,i)=>{
+    const idx=s.questions.indexOf(q);
+    return {question:q.q,correctAnswer:q.type==='mcq'?q.options[q.answer]:q.answer?'صح':'خطأ',userAnswer:q.type==='mcq'?q.options[s.answers[idx]]:s.answers[idx]?'صح':'خطأ'};
   });
+  
+  const result={
+    date:new Date().toISOString(),
+    score,correct,total,timeSpent,passed,
+    threshold,
+    wrongQuestions:wrongQs
+  };
+  
+  // Save wrong answers for admin analysis
+  let allWrong=getState('wrongAnswers',[]);
+  allWrong.push(...wrongQs.map(w=>({...w,student:getStudent(),date:new Date().toISOString()})));
+  setState('wrongAnswers',allWrong);
+  
+  setState('testResult',result);
+  
+  if(passed){
+    addXp(100);
+    // Save certificate data
+    const grade=score>=90?'ممتاز':score>=80?'جيد جداً':'جيد';
+    const gradeClass=score>=90?'excellent':score>=80?'verygood':'good';
+    const certData={
+      student:getStudent(),
+      course:'المعالجة المحاسبية لعمليات قسم المقاصة - الفصل الخامس',
+      score,grade,gradeClass,
+      date:new Date().toLocaleDateString('ar-EG'),
+      number:'CRT-'+Date.now().toString(36).toUpperCase(),
+      threshold
+    };
+    setState('certificate',certData);
+    checkAchievements();
+  }
+  
+  showResults(result);
+}
+
+function showResults(result){
+  const grade=result.score>=90?'ممتاز':result.score>=80?'جيد جداً':'جيد';
+  const gradeClass=result.score>=90?'excellent':result.score>=80?'verygood':'good';
+  const passHtml=result.passed
+    ?`<div class="card" style="background:#ecfdf5;text-align:center;padding:20px;margin-bottom:16px">
+        <span style="font-size:48px">🎉</span>
+        <h3 style="color:var(--success);margin:10px 0">مبروك! لقد نجحت في الاختبار</h3>
+        <p style="color:var(--text-light)">التقدير: <span class="badge badge-success">${grade}</span></p>
+        <p style="color:var(--text-light);margin-top:5px">${getStudent()} - ${result.score}%</p>
+      </div>`
+    :`<div class="card" style="background:#fef2f2;text-align:center;padding:20px;margin-bottom:16px">
+        <span style="font-size:48px">💪</span>
+        <h3 style="color:var(--danger);margin:10px 0">لم تصل بعد للحد المطلوب (${result.threshold}%)</h3>
+        <p style="color:var(--text-light)">حاول مرة أخرى بعد المراجعة</p>
+      </div>`;
+  
+  const wrongHtml=result.wrongQuestions.length>0
+    ?`<div class="card" style="margin-top:16px">
+        <h4 style="margin-bottom:10px">📚 أسئلة تحتاج مراجعة (${result.wrongQuestions.length})</h4>
+        ${result.wrongQuestions.map(w=>`
+          <div style="padding:8px;border-bottom:1px solid var(--border);font-size:13px">
+            <p style="font-weight:600;margin-bottom:4px">❌ ${w.question}</p>
+            <p style="color:var(--success)">✅ ${w.correctAnswer}</p>
+            <p style="color:var(--danger)">❌ إجابتك: ${w.userAnswer}</p>
+          </div>
+        `).join('')}
+      </div>`
+    :'';
+  
+  const timeM=Math.floor(result.timeSpent/60);
+  const timeS=result.timeSpent%60;
+  
+  document.getElementById('results-content').innerHTML=`
+    ${passHtml}
+    <div class="card result-card">
+      <div class="score-circle ${result.passed?'pass':'fail'}">
+        <div class="score-num">${result.score}%</div>
+        <div class="score-label">الدرجة</div>
+      </div>
+      <div class="result-details">
+        <div class="result-stat">
+          <div class="stat-num">${result.correct}</div>
+          <div class="stat-label">✅ صحيح</div>
+        </div>
+        <div class="result-stat">
+          <div class="stat-num">${result.total-result.correct}</div>
+          <div class="stat-label">❌ خطأ</div>
+        </div>
+        <div class="result-stat">
+          <div class="stat-num">${String(timeM).padStart(2,'0')}:${String(timeS).padStart(2,'0')}</div>
+          <div class="stat-label">⏱️ الوقت</div>
+        </div>
+        <div class="result-stat">
+          <div class="stat-num">${result.total}</div>
+          <div class="stat-label">❓ إجمالي</div>
+        </div>
+      </div>
+      ${wrongHtml}
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+      ${result.passed?`<button class="btn btn-success btn-lg" onclick="showCertificate()">📜 عرض الشهادة</button>`:''}
+      <button class="btn btn-primary btn-lg" onclick="navigate('lessons')">📚 العودة للدروس</button>
+      ${!result.passed?`<button class="btn btn-outline btn-lg" onclick="startTest()">🔄 إعادة الاختبار</button>`:''}
+    </div>`;
+  
+  navigate('results-page');
+}
+
+// ======================== CERTIFICATE ========================
+function showCertificate(){
+  const data=getState('certificate',null);
+  if(!data){showToast('⚠️ لا توجد شهادة متاحة','error');return}
+  navigate('certificate-page');
+  document.getElementById('certificate-content').innerHTML=`
+    <div class="certificate-page">
+      <div class="certificate" id="certificate-print">
+        <div class="cert-inner">
+          <div class="cert-header">🏛️ وزارة التعليم العالي</div>
+          <h1>شهادة إتمام دورة تدريبية</h1>
+          <div class="cert-institution">🏛️ معهد السويس لنظم المعلومات الإدارية</div>
+          <div style="font-size:48px;margin:15px 0">🎓</div>
+          <p class="cert-text">يشهد د/ محمد فرج بأن</p>
+          <div class="cert-student">${data.student}</div>
+          <p class="cert-text">قد أتم بنجاح دورة</p>
+          <div style="font-size:18px;font-weight:600;margin-bottom:15px">${data.course}</div>
+          <div class="cert-grade ${data.gradeClass}">${data.grade} - ${data.score}%</div>
+          <div class="cert-details">
+            <span>📅 ${data.date}</span>
+            <span>🔢 ${data.number}</span>
+            <span>✅ نسبة النجاح: ${data.threshold}%</span>
+          </div>
+          <div style="margin-top:35px;padding-top:20px;text-align:center">
+            <div style="width:220px;border-top:1px solid var(--text);margin:0 auto 6px"></div>
+            <span style="font-size:13px;color:var(--text-light)">المشرف الأكاديمي</span>
+            <div style="font-size:15px;font-weight:600;margin-top:2px">دكتور/ محمد فرج</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:20px">
+        <button class="btn btn-primary btn-lg" onclick="window.print()">🖨️ تحميل PDF</button>
+        <button class="btn btn-outline btn-lg" onclick="navigate('lessons')">← العودة</button>
+      </div>
+    </div>`;
+}
+
+// ======================== LEADERBOARD ========================
+function renderLeaderboard(){
+  const container=document.getElementById('leaderboard-content');
+  const students=getState('students',{});
+  const currentName=getStudent();
+  
+  // Also gather from individual student data
+  const entries=[];
+  if(currentName&&getXp()>0){
+    entries.push({name:currentName,xp:getXp(),level:getLevel()});
+  }
+  
+  // Add test results for ranking
+  const result=getTestResult();
+  if(result){
+    // Use XP as primary sort
+  }
+  
+  // Collect all students that have taken test
+  const allStudents=getState('allStudents',{});
+  if(currentName&&getXp()>0){
+    allStudents[currentName]=allStudents[currentName]||{name:currentName,xp:0,score:0};
+    allStudents[currentName].xp=getXp();
+    if(result)allStudents[currentName].score=result.score;
+    setState('allStudents',allStudents);
+  }
+  
+  const sorted=Object.values(allStudents).sort((a,b)=>b.xp-a.xp||b.score-a.score);
+  
+  if(sorted.length===0){
+    container.innerHTML=`<div class="empty-state"><div class="empty-icon">🏆</div><p>لا يوجد متسابقون بعد</p></div>`;
+    return;
+  }
+  
+  container.innerHTML=`<div class="leaderboard-list">
+    ${sorted.map((s,i)=>{
+      const rank=i+1;
+      const rankClass=rank===1?'gold':rank===2?'silver':rank===3?'bronze':'normal';
+      const levelIdx=calcLevel(s.xp)-1;
+      const lvl=LEVELS[levelIdx]||LEVELS[0];
+      const isMe=s.name===currentName;
+      return `<div class="lb-item" style="${isMe?'border-color:var(--primary);background:var(--primary-light)':''}">
+        <div class="lb-rank ${rankClass}">${rank}</div>
+        <div class="lb-info">
+          <div class="lb-name">${s.name} ${isMe?'⭐':''}</div>
+          <div class="lb-xp">${lvl.icon} ${lvl.name} | ${s.score?`نتيجة: ${s.score}%`:''}</div>
+        </div>
+        <div class="lb-score">⭐ ${s.xp}</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+// ======================== ADMIN ========================
+function showAdminLogin(){
+  document.getElementById('admin-login-overlay').classList.add('show');
+  document.getElementById('admin-password').value='';
+}
+
+function adminLogin(){
+  const pw=document.getElementById('admin-password').value;
+  if(pw===getAdminPassword()){
+    document.getElementById('admin-login-overlay').classList.remove('show');
+    navigate('admin-page');
+    initAdmin();
+  }else{
+    showToast('⚠️ كلمة المرور غير صحيحة','error');
+  }
+}
+
+function adminLogout(){
+  navigate('welcome');
+  showToast('✅ تم تسجيل الخروج','success');
+}
+
+function initAdmin(){
+  switchAdminSection('dashboard');
+}
+
+function renderAdminNav(active){
+  const navs=[
+    {id:'dashboard',label:'📊 الإحصائيات'},
+    {id:'students',label:'👤 الطلاب'},
+    {id:'results',label:'📊 النتائج'},
+    {id:'wrong',label:'❌ الأخطاء'},
+    {id:'questions',label:'❓ الأسئلة'},
+    {id:'lessons',label:'📚 الدروس'},
+    {id:'settings',label:'⚙️ الإعدادات'},
+    {id:'export',label:'📤 تصدير'}
+  ];
+  document.getElementById('admin-nav').innerHTML=navs.map(n=>
+    `<button class="nav-btn ${n.id===active?'active':''}" onclick="switchAdminSection('${n.id}')">${n.label}</button>`
+  ).join('');
+}
+
+function switchAdminSection(id){
+  renderAdminNav(id);
+  const sections=document.getElementById('admin-sections');
+  if(id==='dashboard')renderAdminDashboard(sections);
+  else if(id==='students')renderAdminStudents(sections);
+  else if(id==='results')renderAdminResults(sections);
+  else if(id==='wrong')renderAdminWrong(sections);
+  else if(id==='questions')renderAdminQuestions(sections);
+  else if(id==='lessons')renderAdminLessons(sections);
+  else if(id==='settings')renderAdminSettings(sections);
+  else if(id==='export')renderAdminExport(sections);
+}
+
+function renderAdminDashboard(container){
+  const allStudents=getState('allStudents',{});
+  const results=getTestResult();
+  const certs=getState('certificate',null);
+  const totalStudents=Object.keys(allStudents).length;
+  const testsTaken=results?1:0;
+  const avgScore=results?results.score:0;
+  const certsIssued=certs?1:0;
+  
+  container.innerHTML=`
+    <div class="admin-stats">
+      <div class="stat-card"><div class="stat-icon">👤</div><div class="stat-value">${totalStudents}</div><div class="stat-label">إجمالي الطلاب</div></div>
+      <div class="stat-card"><div class="stat-icon">🧪</div><div class="stat-value">${testsTaken}</div><div class="stat-label">اختبارات تمت</div></div>
+      <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">${avgScore}%</div><div class="stat-label">متوسط الدرجات</div></div>
+      <div class="stat-card"><div class="stat-icon">📜</div><div class="stat-value">${certsIssued}</div><div class="stat-label">شهادات صدرت</div></div>
+    </div>
+    <div class="card">
+      <h4 style="margin-bottom:10px">📊 ملخص سريع</h4>
+      <p style="font-size:14px;color:var(--text-light)">👤 عدد الطلاب المسجلين: ${totalStudents}</p>
+      <p style="font-size:14px;color:var(--text-light)">🧪 عدد الاختبارات: ${testsTaken}</p>
+      <p style="font-size:14px;color:var(--text-light)">📊 متوسط النتائج: ${avgScore}%</p>
+      <p style="font-size:14px;color:var(--text-light)">📜 الشهادات المصدرة: ${certsIssued}</p>
+    </div>`;
+}
+
+function renderAdminStudents(container){
+  const allStudents=getState('allStudents',{});
+  const list=Object.values(allStudents);
+  if(list.length===0){
+    container.innerHTML=`<div class="empty-state"><div class="empty-icon">👤</div><p>لا يوجد طلاب</p></div>`;
+    return;
+  }
+  container.innerHTML=`
+    <h4 style="margin-bottom:10px">👤 قائمة الطلاب</h4>
+    <table class="data-table">
+      <tr><th>#</th><th>الاسم</th><th>نقاط XP</th><th>المستوى</th><th>النتيجة</th></tr>
+      ${list.map((s,i)=>`<tr>
+        <td>${i+1}</td>
+        <td>${s.name}</td>
+        <td>⭐ ${s.xp}</td>
+        <td>${LEVELS[calcLevel(s.xp)-1].icon} ${LEVELS[calcLevel(s.xp)-1].name}</td>
+        <td>${s.score?`${s.score}%`:'-'}</td>
+      </tr>`).join('')}
+    </table>`;
+}
+
+function renderAdminResults(container){
+  const result=getTestResult();
+  if(!result){
+    container.innerHTML=`<div class="empty-state"><div class="empty-icon">📊</div><p>لا توجد نتائج بعد</p></div>`;
+    return;
+  }
+  const timeM=Math.floor(result.timeSpent/60);
+  const timeS=result.timeSpent%60;
+  container.innerHTML=`
+    <h4 style="margin-bottom:10px">📊 نتائج الاختبار</h4>
+    <table class="data-table">
+      <tr><th>الطالب</th><th>التاريخ</th><th>الدرجة</th><th>الصحيح</th><th>الخطأ</th><th>الوقت</th><th>الحالة</th></tr>
+      <tr>
+        <td>${getStudent()}</td>
+        <td>${new Date(result.date).toLocaleDateString('ar-EG')}</td>
+        <td>${result.score}%</td>
+        <td>${result.correct}</td>
+        <td>${result.total-result.correct}</td>
+        <td>${String(timeM).padStart(2,'0')}:${String(timeS).padStart(2,'0')}</td>
+        <td>${result.passed?'✅ ناجح':'❌ راسب'}</td>
+      </tr>
+    </table>`;
+}
+
+function renderAdminWrong(container){
+  const wrong=getState('wrongAnswers',[]);
+  if(wrong.length===0){
+    container.innerHTML=`<div class="empty-state"><div class="empty-icon">❌</div><p>لا توجد أخطاء مسجلة</p></div>`;
+    return;
+  }
+  // Group by question
+  const grouped={};
+  wrong.forEach(w=>{
+    grouped[w.question]=grouped[w.question]||{question:w.question,correct:w.correctAnswer,count:0,students:[]};
+    grouped[w.question].count++;
+    if(!grouped[w.question].students.includes(w.student))grouped[w.question].students.push(w.student);
+  });
+  const sorted=Object.values(grouped).sort((a,b)=>b.count-a.count);
+  container.innerHTML=`
+    <h4 style="margin-bottom:10px">❌ تحليل الأخطاء (الأكثر شيوعاً)</h4>
+    <table class="data-table">
+      <tr><th>#</th><th>السؤال</th><th>الإجابة الصحيحة</th><th>عدد الأخطاء</th><th>الطلاب</th></tr>
+      ${sorted.map((s,i)=>`<tr>
+        <td>${i+1}</td>
+        <td>${s.question}</td>
+        <td style="color:var(--success)">${s.correct}</td>
+        <td><span class="badge badge-danger">${s.count}</span></td>
+        <td>${s.students.join(', ')}</td>
+      </tr>`).join('')}
+    </table>`;
+}
+
+function renderAdminQuestions(container){
+  const allQs=[...TRAINING_QUESTIONS,...TEST_QUESTIONS];
+  const trainingQs=allQs.filter(q=>q.id.startsWith('t'));
+  const testQs=allQs.filter(q=>!q.id.startsWith('t'));
+  
+  let html=`
+    <div class="flex-between flex-wrap gap-10 mb-10">
+      <h4>❓ إدارة الأسئلة (${allQs.length})</h4>
+      <div>
+        <button class="btn btn-success btn-sm" onclick="showAddQuestionForm()">➕ إضافة سؤال</button>
+      </div>
+    </div>
+    <div style="margin-bottom:12px">
+      <button class="btn btn-outline btn-sm" onclick="showFilterQuestions('all')" id="qfilter-all" style="background:var(--primary);color:#fff">الكل</button>
+      <button class="btn btn-outline btn-sm" onclick="showFilterQuestions('training')" id="qfilter-training">تدريبي</button>
+      <button class="btn btn-outline btn-sm" onclick="showFilterQuestions('test')" id="qfilter-test">اختبار</button>
+    </div>
+    <div id="questions-list" style="max-height:500px;overflow-y:auto">`;
+  
+  allQs.forEach((q,i)=>{
+    const typeLabel=q.type==='mcq'?'اختيار متعدد':'صح/خطأ';
+    const lessonName=q.lessonId?LESSONS.find(l=>l.id===q.lessonId)?.title||'':'-';
+    const correctAns=q.type==='mcq'?q.options[q.answer]:q.answer?'صح':'خطأ';
+    html+=`
+      <div class="card" style="padding:12px;margin-bottom:8px" data-question-type="${q.id.startsWith('t')?'training':'test'}">
+        <div class="flex-between flex-wrap gap-5">
+          <div style="flex:1">
+            <p style="font-size:13px;font-weight:600">${q.q}</p>
+            <div style="font-size:12px;color:var(--text-light);margin-top:4px">
+              <span class="badge badge-primary">${typeLabel}</span>
+              <span class="badge badge-warning">${q.id.startsWith('t')?'تدريبي':'اختبار'}</span>
+              ${q.lessonId?`<span class="badge" style="background:#ede9fe;color:#7c3aed">📚 ${lessonName}</span>`:''}
+              <span style="color:var(--success)">✅ ${correctAns}</span>
+            </div>
+          </div>
+          <div class="actions" style="display:flex;gap:4px">
+            <button class="btn btn-outline btn-sm" onclick="editQuestion('${q.id}')">✏️</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteQuestion('${q.id}')">🗑️</button>
+          </div>
+        </div>
+      </div>`;
+  });
+  
   html+=`</div>`;
   container.innerHTML=html;
-  container.querySelectorAll('.answer-option').forEach(el=>{
-    el.addEventListener('click',function(){
-      container.querySelectorAll('.answer-option').forEach(o=>o.classList.remove('selected'));
-      this.classList.add('selected');
-      state.testAnswers[idx]=parseInt(this.dataset.ai);
-      updateTestNav();
-    });
-  });
-  $('test-counter').textContent=`السؤال ${idx+1} من ${testQuestions.length}`;
-  $('test-prev').disabled=idx===0;
-  const isLast=idx===testQuestions.length-1;
-  $('test-next').style.display=isLast?'none':'inline-flex';
-  $('test-submit').style.display=isLast?'inline-flex':'none';
-  $('test-progress').style.width=((idx+1)/testQuestions.length*100)+'%';
-  updateTestNav();
 }
 
-function updateTestNav(){
-  const total=testQuestions.length;
-  const answered=Object.keys(state.testAnswers).length;
-  $('test-progress').style.width=((state.testIndex+1)/total*100)+'%';
-}
-
-$('test-prev').addEventListener('click',function(){
-  if(state.testIndex>0){state.testIndex--;renderTestQuestion()}
-});
-$('test-next').addEventListener('click',function(){
-  if(state.testIndex<testQuestions.length-1){state.testIndex++;renderTestQuestion()}
-});
-$('test-submit').addEventListener('click',function(){
-  showTestConfirm();
-});
-
-function showTestConfirm(){
-  const total=testQuestions.length;
-  const answered=Object.keys(state.testAnswers).length;
-  const missing=total-answered;
-  let msg=`لديك ${missing} سؤال${missing>1?'اً':''} لم تجب عليه. هل تريد إنهاء الاختبار؟`;
-  if(missing===0)msg='هل أنت متأكد من إنهاء الاختبار؟';
-  if(confirm(msg)){finishTest()}
-}
-
-async function finishTest(){
-  if(testTimerInterval)clearInterval(testTimerInterval);
-  const total=testQuestions.length;
-  let correct=0,wrong=0;
-  const wrongSkills=[];
-
-  testQuestions.forEach((q,i)=>{
-    const ans=state.testAnswers[i];
-    if(ans===q.correct){correct++}
-    else{wrong++;if(q.skill)wrongSkills.push(q.skill)}
-  });
-
-  const pct=Math.round(correct/total*100);
-  const timeStr=$('test-timer').textContent;
-  const xpGain=Math.round(pct*2);
-  const newXP=await addXP(state.currentStudent.id,xpGain);
-  state.currentStudent.xp=newXP;
-  updateHeader();
-
-  // Save test result
-  await db.testResults.add({
-    studentId:state.currentStudent.id,
-    studentName:state.currentStudent.name,
-    correct,wrong,total,percentage:pct,
-    time:timeStr,xpGain,
-    date:new Date().toISOString(),
-    details:testQuestions.map((q,i)=>({q:q.q,correct:q.correct,yours:state.testAnswers[i],isTF:q.isTF,skill:q.skill}))
-  });
-
-  // Check certificate
-  const threshold=await db.settings.get('certThreshold')||{value:70};
-  const certThreshold=threshold.value||70;
-  let certData=null;
-  if(pct>=certThreshold){
-    const certNum='CERT-'+Date.now().toString(36).toUpperCase()+'-'+String(state.currentStudent.id).padStart(3,'0');
-    let grade='جيد';
-    if(pct>=90)grade='ممتاز';
-    else if(pct>=80)grade='جيد جدا';
-    certData={certNumber:certNum,grade,date:new Date().toLocaleDateString('ar-EG')};
-    await db.certificates.add({
-      studentId:state.currentStudent.id,studentName:state.currentStudent.name,
-      certNumber:certNum,percentage:pct,grade,
-      date:new Date().toISOString(),correct,total
-    });
-  }
-
-  // Show results
-  showResults(correct,wrong,total,pct,timeStr,xpGain,wrongSkills,certData,testQuestions,state.testAnswers);
-}
-
-function showResults(correct,wrong,total,pct,timeStr,xpGain,wrongSkills,certData,questions,answers){
-  showScreen('screen-results');
-  const circle=$('result-circle');
-  circle.className='result-circle '+(pct>=70?'pass':'fail');
-  $('result-percentage').textContent=pct+'%';
-  $('result-student').textContent='👤 '+state.currentStudent.name;
-  $('result-correct').textContent=correct;
-  $('result-total').textContent=total;
-  $('result-wrong').textContent=wrong;
-  $('result-time').textContent=timeStr;
-  $('result-xp').textContent=xpGain;
-  const lvl=getLevel(state.currentStudent.xp||0);
-  $('result-level').textContent=lvl.emoji+' '+lvl.name;
-  $('result-pass-badge').innerHTML=pct>=70?'<span style="background:#ECFDF5;color:var(--success);padding:8px 24px;border-radius:20px;font-weight:700;">✅ ناجح</span>':'<span style="background:#FEF2F2;color:var(--danger);padding:8px 24px;border-radius:20px;font-weight:700;">❌ غير ناجح</span>';
-  const review=$('result-skills-review');
-  if(wrongSkills.length){
-    const unique=[...new Set(wrongSkills)];
-    review.innerHTML='<h4>📚 المهارات التي تحتاج مراجعة:</h4>'+unique.map(s=>'<span class="skill-item">'+s+'</span>').join('');
-  }else{review.innerHTML='<h4 style="color:var(--success);">🎉 ممتاز! جميع المهارات متقنة</h4>'}
-
-  if(certData){
-    $('btn-result-certificate').style.display='inline-flex';
-    $('btn-result-certificate').onclick=function(){showCertificate(certData,state.currentStudent.name,pct,correct,total)};
-  }else{
-    $('btn-result-certificate').style.display='none';
-  }
-
-  // Review
-  $('review-container').style.display='none';
-  $('btn-result-review').onclick=function(){
-    const rc=$('review-container');
-    if(rc.style.display==='none'){
-      let html='<h3 style="margin-bottom:16px;">📋 مراجعة الإجابات</h3>';
-      questions.forEach((q,i)=>{
-        const isCorrect=answers[i]===q.correct;
-        html+=`<div class="review-item ${isCorrect?'correct':'wrong'}">
-          <div class="q-meta">س${i+1} | ${q.skill||''}</div>
-          <div class="q-text">${q.q}</div>
-          <div class="q-your">إجابتك: ${answers[i]!==undefined?q.answers[answers[i]]:'لم تجب'}</div>
-          ${!isCorrect?`<div class="q-correct">الإجابة الصحيحة: ${q.answers[q.correct]}</div>`:''}
-        </div>`;
-      });
-      rc.innerHTML=html;rc.style.display='block';
-    }else{rc.style.display='none'}
-  };
-
-  $('btn-result-retry').onclick=function(){resetTestView();showScreen('screen-test')};
-  $('btn-result-lessons').onclick=function(){showScreen('screen-lessons');renderLessons()};
-}
-
-function showCertificate(certData,studentName,pct,correct,total){
-  showScreen('screen-certificate');
-  $('cert-name').textContent=studentName;
-  $('cert-percentage').textContent=pct+'%';
-  $('cert-number').textContent=certData.certNumber;
-  $('cert-date').textContent=certData.date;
-  $('cert-correct').textContent=correct+'/'+total;
-  $('cert-score').textContent=pct;
-  const gradeColors={'جيد':'#F59E0B','جيد جدا':'#3B82F6','ممتاز':'#10B981'};
-  $('cert-level-badge').innerHTML=`<span style="background:${gradeColors[certData.grade]}20;color:${gradeColors[certData.grade]};border:2px solid ${gradeColors[certData.grade]};">${certData.grade}</span>`;
-}
-
-$('btn-cert-back').addEventListener('click',function(){showScreen('screen-results')});
-$('btn-cert-download').addEventListener('click',function(){
-  const cert=$('certificate-content');
-  html2canvas(cert).then(canvas=>{
-    const imgData=canvas.toDataURL('image/png');
-    const {jsPDF}=window.jspdf;
-    const pdf=new jsPDF('l','mm','a4');
-    const pdfW=pdf.internal.pageSize.getWidth();
-    const pdfH=pdf.internal.pageSize.getHeight();
-    pdf.addImage(imgData,'PNG',0,0,pdfW,pdfH);
-    pdf.save('شهادة-قسم-المقاصة-'+$('cert-number').textContent+'.pdf');
-  }).catch(()=>{toast('جاري تحميل الشهادة... يرجى المحاولة مرة أخرى','info')});
-});
-$('btn-cert-share').addEventListener('click',function(){
-  const text=`🎓 حصلت على شهادة في دورة "المعالجة المحاسبية لعمليات قسم المقاصة" بنسبة ${$('cert-percentage').textContent} - تقدير ${$('cert-level-badge').textContent.trim()}`;
-  if(navigator.share){navigator.share({title:'شهادة قسم المقاصة',text})}
-  else{navigator.clipboard.writeText(text).then(()=>toast('تم نسخ النص للمشاركة','success'))}
-});
-
-// ===== LEADERBOARD =====
-async function renderLeaderboard(){
-  const container=$('leaderboard-content');
-  const entries=await db.leaderboard.orderBy('xp').reverse().toArray();
-  if(!entries.length){container.innerHTML='<p style="text-align:center;color:var(--text-light);">لا يوجد طلاب بعد</p>';return}
-  let html='';
-  entries.forEach((e,i)=>{
-    const rank=i+1;
-    const lvl=getLevel(e.xp);
-    let rankClass='normal';
-    if(rank===1)rankClass='gold';
-    else if(rank===2)rankClass='silver';
-    else if(rank===3)rankClass='bronze';
-    html+=`<div class="leaderboard-item">
-      <div class="rank ${rankClass}">${rank}</div>
-      <span class="lb-name">${e.name}</span>
-      <span class="lb-level">${lvl.emoji} ${lvl.name}</span>
-      <span class="lb-xp">⭐ ${e.xp} XP</span>
-    </div>`;
-  });
-  container.innerHTML=html;
-}
-
-// ===== CERTIFICATES LIST =====
-async function renderCertificatesList(){
-  const container=$('certificates-list');
-  if(!state.currentStudent){container.innerHTML='<p style="text-align:center;color:var(--text-light);">الرجاء تسجيل الدخول أولاً</p>';return}
-  const certs=await db.certificates.where('studentId').equals(state.currentStudent.id).toArray();
-  if(!certs.length){container.innerHTML='<p style="text-align:center;color:var(--text-light);">لا توجد شهادات بعد. اجتز الاختبار بنسبة 70% أو أكثر للحصول على شهادة.</p>';return}
-  let html='';
-  certs.forEach(c=>{
-    html+=`<div class="cert-item">
-      <div class="cert-info">
-        <h4>🏅 شهادة قسم المقاصة</h4>
-        <p>الدرجة: ${c.percentage}% | التقدير: ${c.grade} | ${new Date(c.date).toLocaleDateString('ar-EG')}</p>
-        <p>رقم: ${c.certNumber}</p>
-      </div>
-      <button class="btn-sm btn-certificate" onclick="showCertificate({certNumber:'${c.certNumber}',grade:'${c.grade}',date:'${new Date(c.date).toLocaleDateString('ar-EG')}'},'${c.studentName}',${c.percentage},${c.correct},${c.total})">عرض</button>
-    </div>`;
-  });
-  container.innerHTML=html;
-}
-
-// ===== ADMIN =====
-function showAdminLogin(){
-  if(state.isAdmin){showScreen('screen-admin');renderAdmin()}
-  else{
-    const pwd=prompt('🔐 الرجاء إدخال كلمة سر الإدارة:');
-    if(pwd){
-      db.settings.get('adminPassword').then(s=>{
-        const storedPwd=s?s.value:'admin123';
-        if(pwd===storedPwd){
-          state.isAdmin=true;
-          showScreen('screen-admin');
-          renderAdmin();
-          toast('مرحباً د. محمد فرج','success');
-        }else{
-          toast('كلمة السر خطأ!','error');
-        }
-      });
-    }
-  }
-}
-
-async function renderAdmin(){
-  renderAdminTab('students');
-  document.querySelectorAll('.admin-tab').forEach(tab=>{
-    tab.addEventListener('click',function(){
-      document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
-      this.classList.add('active');
-      renderAdminTab(this.dataset.tab);
-    });
+function showFilterQuestions(type){
+  document.querySelectorAll('[id^="qfilter-"]').forEach(b=>{b.style.background='transparent';b.style.color='var(--text)'});
+  const el=document.getElementById('qfilter-'+type);
+  if(el){el.style.background='var(--primary)';el.style.color='#fff'}
+  document.querySelectorAll('[data-question-type]').forEach(el=>{
+    if(type==='all')el.style.display='block';
+    else el.style.display=el.dataset.questionType===type?'block':'none';
   });
 }
 
-async function renderAdminTab(tab){
-  const panels=['students','results','progress','questions','settings'];
-  panels.forEach(p=>$('admin-'+p).classList.remove('active'));
-  $('admin-'+tab).classList.add('active');
-  const container=$('admin-'+tab);
-
-  if(tab==='students'){
-    const students=await db.students.toArray();
-    const results=await db.testResults.toArray();
-    let html='<h3 style="margin-bottom:16px;">👥 قائمة الطلاب</h3>';
-    if(!students.length){html+='<p style="color:var(--text-light);">لا يوجد طلاب بعد</p>'}
-    else{
-      html+=`<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>الاسم</th><th>XP</th><th>المستوى</th><th>تاريخ التسجيل</th><th>عدد الاختبارات</th></tr></thead><tbody>`;
-      for(const s of students){
-        const sResults=results.filter(r=>r.studentId===s.id);
-        const lvl=getLevel(s.xp||0);
-        html+=`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.xp||0}</td><td>${lvl.emoji} ${lvl.name}</td><td>${new Date(s.created).toLocaleDateString('ar-EG')}</td><td>${sResults.length}</td></tr>`;
-      }
-      html+='</tbody></table></div>';
-    }
-    container.innerHTML=html;
-
-  }else if(tab==='results'){
-    const results=await db.testResults.orderBy('date').reverse().toArray();
-    let html='<h3 style="margin-bottom:16px;">📊 نتائج الاختبارات</h3>';
-    if(!results.length){html+='<p style="color:var(--text-light);">لا توجد نتائج بعد</p>'}
-    else{
-      html+=`<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>الطالب</th><th>الدرجة</th><th>النسبة</th><th>الوقت</th><th>XP</th><th>التاريخ</th></tr></thead><tbody>`;
-      results.forEach((r,i)=>{
-        const cls=r.percentage>=70?'good':'bad';
-        html+=`<tr><td>${i+1}</td><td>${r.studentName}</td><td>${r.correct}/${r.total}</td><td><span class="badge ${cls}">${r.percentage}%</span></td><td>${r.time}</td><td>+${r.xpGain}</td><td>${new Date(r.date).toLocaleDateString('ar-EG')}</td></tr>`;
-      });
-      html+='</tbody></table></div>';
-    }
-    html+=`<div class="admin-actions"><button class="btn-primary" onclick="exportData()">📥 تصدير Excel</button></div>`;
-    container.innerHTML=html;
-
-  }else if(tab==='progress'){
-    const students=await db.students.toArray();
-    const allProgress=await db.progress.toArray();
-    let html='<h3 style="margin-bottom:16px;">📈 تقدم الطلاب</h3>';
-    if(!students.length){html+='<p style="color:var(--text-light);">لا يوجد طلاب بعد</p>'}
-    else{
-      html+=`<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>الطالب</th>${LESSONS.map(l=>`<th>${l.title.slice(0,12)}..</th>`).join('')}</tr></thead><tbody>`;
-      for(const s of students){
-        html+=`<tr><td><strong>${s.name}</strong></td>`;
-        for(const l of LESSONS){
-          const p=allProgress.find(pr=>pr.studentId===s.id&&pr.lessonId===l.id);
-          const status=p?p.status:'locked';
-          const cls=status==='completed'?'good':'bad';
-          const label=status==='completed'?'✓':'—';
-          html+=`<td><span class="badge ${cls}">${label}</span></td>`;
-        }
-        html+=`</tr>`;
-      }
-      html+='</tbody></table></div>';
-    }
-    container.innerHTML=html;
-
-  }else if(tab==='questions'){
-    let html=`
-      <h3 style="margin-bottom:16px;">❔ إدارة الأسئلة</h3>
-      <div class="admin-tabs" style="margin-bottom:12px;">
-        <button class="admin-tab active" data-subtab="wrong-questions">الأسئلة الأكثر خطأ</button>
-        <button class="admin-tab" data-subtab="all-questions">جميع الأسئلة</button>
-      </div>
-      <div id="subtab-wrong-questions"></div>
-      <div id="subtab-all-questions" style="display:none;"></div>
-    `;
-    container.innerHTML=html;
-
-    // Sub-tab switching
-    container.querySelectorAll('[data-subtab]').forEach(btn=>{
-      btn.addEventListener('click',function(){
-        container.querySelectorAll('[data-subtab]').forEach(b=>b.classList.remove('active'));
-        this.classList.add('active');
-        const sub=this.dataset.subtab;
-        container.querySelectorAll('[id^="subtab-"]').forEach(el=>el.style.display='none');
-        const target=container.querySelector('#subtab-'+sub);
-        if(target)target.style.display='block';
-        if(sub==='wrong-questions')renderWrongQuestions(container);
-        if(sub==='all-questions')renderAllQuestions(container);
-      });
-    });
-    renderWrongQuestions(container);
-
-  }else if(tab==='settings'){
-    const storedPwd=await db.settings.get('adminPassword');
-    const storedThresh=await db.settings.get('certThreshold');
-    const currentPwd=storedPwd?storedPwd.value:'admin123';
-    const currentThresh=storedThresh?storedThresh.value:70;
-    container.innerHTML=`
-      <h3 style="margin-bottom:16px;">⚙️ إعدادات الإدارة</h3>
-      <div class="card admin-form">
-        <h4 style="margin-bottom:12px;">🔑 تغيير كلمة السر</h4>
-        <div class="input-group"><label>كلمة السر الجديدة</label><input type="password" id="admin-new-pwd" value="${currentPwd}"></div>
-        <button class="btn-primary btn-sm" onclick="changePassword()">تحديث كلمة السر</button>
-      </div>
-      <div class="card admin-form">
-        <h4 style="margin-bottom:12px;">📜 إعدادات الشهادة</h4>
-        <div class="input-group"><label>نسبة النجاح للشهادة (%)</label><input type="number" id="admin-cert-threshold" value="${currentThresh}" min="0" max="100"></div>
-        <button class="btn-primary btn-sm" onclick="updateCertThreshold()">تحديث الشرط</button>
-      </div>
-    `;
-  }
-}
-
-async function renderWrongQuestions(container){
-  const results=await db.testResults.toArray();
-  const wrongCount={};
-  results.forEach(r=>{
-    if(r.details){
-      r.details.forEach(d=>{
-        if(d.yours!==d.correct){
-          const key=d.q;
-          if(!wrongCount[key])wrongCount[key]={count:0,skill:d.skill,q:d.q};
-          wrongCount[key].count++;
-        }
-      });
-    }
-  });
-  const sorted=Object.values(wrongCount).sort((a,b)=>b.count-a.count);
-  const sub=container.querySelector('#subtab-wrong-questions');
-  if(!sorted.length){sub.innerHTML='<p style="color:var(--text-light);">لا توجد بيانات كافية بعد</p>';return}
-  let html='<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>السؤال</th><th>المهارة</th><th>عدد الأخطاء</th></tr></thead><tbody>';
-  sorted.slice(0,20).forEach((item,i)=>{
-    html+=`<tr><td>${i+1}</td><td>${item.q}</td><td>${item.skill||'—'}</td><td><span class="badge bad">${item.count}</span></td></tr>`;
-  });
-  html+='</tbody></table></div>';
-  sub.innerHTML=html;
-}
-
-async function renderAllQuestions(container){
-  const sub=container.querySelector('#subtab-all-questions');
-  let html='<h4 style="margin-bottom:12px;">جميع الأسئلة (أسئلة التدريب والاختبار)</h4>';
-  html+=`<div class="admin-actions"><button class="btn-success btn-sm" onclick="addQuestionUI()">➕ إضافة سؤال</button></div>`;
-  html+='<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>النوع</th><th>السؤال</th><th>الإجابة الصحيحة</th><th>المهارة</th><th>إجراءات</th></tr></thead><tbody>';
-
-  let qIdx=1;
-  // Training questions
-  for(const [lid,qs] of Object.entries(TRAINING_QUESTIONS)){
-    for(const q of qs){
-      const type=q.isTF?'صح/خطأ':'اختيار متعدد';
-      const correctAns=q.answers[q.correct];
-      html+=`<tr><td>${qIdx++}</td><td><span class="badge warn">تدريب</span><br><small>الدرس ${lid}</small></td><td>${q.q.slice(0,50)}..</td><td>${correctAns}</td><td>${q.skill||'—'}</td><td><button class="btn-sm btn-secondary" onclick="alert('تعديل الأسئلة متاح من الكود المصدري')">✏️</button></td></tr>`;
-    }
-  }
-  // Test questions
-  for(const q of TEST_QUESTIONS){
-    const type=q.isTF?'صح/خطأ':'اختيار متعدد';
-    const correctAns=q.answers[q.correct];
-    html+=`<tr><td>${qIdx++}</td><td><span class="badge good">اختبار</span></td><td>${q.q.slice(0,50)}..</td><td>${correctAns}</td><td>${q.skill||'—'}</td><td><button class="btn-sm btn-secondary" onclick="alert('تعديل الأسئلة متاح من الكود المصدري')">✏️</button> <button class="btn-sm btn-danger" onclick="alert('حذف الأسئلة يتم من خلال الكود المصدري')">🗑️</button></td></tr>`;
-  }
-  html+='</tbody></table></div>';
-  sub.innerHTML=html;
-  sub.style.display='block';
-}
-
-function addQuestionUI(){
-  const q=prompt('أدخل نص السؤال الجديد:');
+function editQuestion(id){
+  const allQs=[...TRAINING_QUESTIONS,...TEST_QUESTIONS];
+  const q=allQs.find(x=>x.id===id);
   if(!q)return;
-  const answers=prompt('أدخل الإجابات مفصولة بفاصلة (,) أول إجابة هي الصحيحة:');
-  if(!answers)return;
-  const parts=answers.split(',').map(s=>s.trim());
-  if(parts.length<2){toast('يجب أن يكون هناك إجابتان على الأقل','error');return}
-  const correctAns=parts[0];
-  const shuffled=shuffle(parts);
-  const correctIdx=shuffled.indexOf(correctAns);
-  const isTF=shuffled.length===2&&((shuffled[0]==='صحيح'&&shuffled[1]==='خطأ')||(shuffled[0]==='خطأ'&&shuffled[1]==='صحيح'));
-  TEST_QUESTIONS.push({q,answers:shuffled,correct:correctIdx,isTF,skill:'مخصص'});
-  toast('تمت إضافة السؤال إلى بنك أسئلة الاختبار','success');
+  
+  const isTraining=q.id.startsWith('t');
+  const isMcq=q.type==='mcq';
+  
+  let optionsHtml='';
+  if(isMcq){
+    optionsHtml=q.options.map((opt,i)=>`
+      <div class="form-group">
+        <label>الخيار ${i+1}</label>
+        <input type="text" class="form-control" id="edit-opt-${i}" value="${opt.replace(/"/g,'&quot;')}">
+      </div>`).join('');
+  }
+  
+  showModal(`
+    <h3>✏️ تعديل السؤال</h3>
+    <div class="form-group">
+      <label>نص السؤال</label>
+      <textarea class="form-control" id="edit-q-text" rows="2">${q.q.replace(/"/g,'&quot;')}</textarea>
+    </div>
+    <div class="form-group">
+      <label>النوع</label>
+      <select class="form-control" id="edit-q-type" onchange="toggleEditOptions()">
+        <option value="mcq" ${isMcq?'selected':''}>اختيار من متعدد</option>
+        <option value="tf" ${!isMcq?'selected':''}>صح/خطأ</option>
+      </select>
+    </div>
+    <div id="edit-options-area" style="${isMcq?'':'display:none'}">
+      ${optionsHtml}
+    </div>
+    <div class="form-group">
+      <label>الإجابة الصحيحة</label>
+      ${isMcq
+        ?`<select class="form-control" id="edit-q-answer">${q.options.map((_,i)=>`<option value="${i}" ${q.answer===i?'selected':''}>الخيار ${i+1}</option>`).join('')}</select>`
+        :`<select class="form-control" id="edit-q-answer">
+            <option value="true" ${q.answer===true?'selected':''}>✅ صح</option>
+            <option value="false" ${q.answer===false?'selected':''}>❌ خطأ</option>
+          </select>`}
+    </div>
+    <div class="form-group">
+      <label>النوع (تدريبي/اختبار)</label>
+      <select class="form-control" id="edit-q-scope">
+        <option value="training" ${isTraining?'selected':''}>تدريبي</option>
+        <option value="test" ${!isTraining?'selected':''}>اختبار</option>
+      </select>
+    </div>
+    ${isTraining?`<div class="form-group">
+      <label>الدرس</label>
+      <select class="form-control" id="edit-q-lesson">${LESSONS.map(l=>`<option value="${l.id}" ${q.lessonId===l.id?'selected':''}>${l.title}</option>`).join('')}</select>
+    </div>`:''}
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">❌ إلغاء</button>
+      <button class="btn btn-primary" onclick="saveQuestionEdit('${id}')">💾 حفظ</button>
+    </div>
+  `);
 }
 
-function changePassword(){
-  const newPwd=$('admin-new-pwd').value;
-  if(!newPwd||newPwd.length<4){toast('كلمة السر يجب أن تكون 4 أحرف على الأقل','error');return}
-  db.settings.put({key:'adminPassword',value:newPwd},1);
-  state.adminPassword=newPwd;
-  toast('تم تغيير كلمة السر بنجاح','success');
-}
-
-function updateCertThreshold(){
-  const val=parseInt($('admin-cert-threshold').value);
-  if(isNaN(val)||val<0||val>100){toast('الرجاء إدخال قيمة صحيحة (0-100)','error');return}
-  db.settings.put({key:'certThreshold',value:val},2);
-  toast('تم تحديث شرط الشهادة إلى '+val+'%','success');
-}
-
-function exportData(){
-  db.testResults.toArray().then(results=>{
-    let csv='الطالب,الدرجة,النسبة,الوقت,XP,التاريخ\n';
-    results.forEach(r=>{
-      csv+=`${r.studentName},${r.correct}/${r.total},${r.percentage}%,${r.time},${r.xpGain},${new Date(r.date).toLocaleDateString('ar-EG')}\n`;
-    });
-    const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='نتائج-قسم-المقاصة-'+new Date().toISOString().slice(0,10)+'.csv';
-    a.click();
-    toast('تم تصدير البيانات بنجاح','success');
-  });
-}
-
-// ===== INIT =====
-async function init(){
-  await initDB();
-  // Stats
-  const students=await db.students.toArray();
-  $('stat-students').textContent=students.length;
-  const certs=await db.certificates.toArray();
-  $('stat-certificates').textContent=certs.length;
-
-  // Restore session
-  const savedName=localStorage.getItem('clearing_student_name');
-  if(savedName){
-    const student=await getStudent(savedName);
-    if(student){
-      state.currentStudent=student;
-      updateHeader();
-    }
+function toggleEditOptions(){
+  const type=document.getElementById('edit-q-type').value;
+  document.getElementById('edit-options-area').style.display=type==='mcq'?'block':'none';
+  const ansSelect=document.getElementById('edit-q-answer');
+  if(type==='tf'){
+    ansSelect.innerHTML='<option value="true">✅ صح</option><option value="false">❌ خطأ</option>';
+  }else{
+    const opts=document.querySelectorAll('[id^="edit-opt-"]');
+    let html='';
+    opts.forEach((_,i)=>html+=`<option value="${i}">الخيار ${i+1}</option>`);
+    ansSelect.innerHTML=html;
   }
 }
-init();
+
+function saveQuestionEdit(id){
+  try{
+    const text=document.getElementById('edit-q-text').value.trim();
+    if(!text){showToast('⚠️ الرجاء إدخال نص السؤال','error');return}
+    
+    const type=document.getElementById('edit-q-type').value;
+    const scope=document.getElementById('edit-q-scope').value;
+    const lessonId=document.getElementById('edit-q-lesson')?parseInt(document.getElementById('edit-q-lesson').value):null;
+    
+    let answer;
+    let options=[];
+    
+    if(type==='mcq'){
+      options=[];
+      for(let i=0;i<4;i++){
+        const opt=document.getElementById('edit-opt-'+i);
+        if(opt)options.push(opt.value.trim()||`خيار ${i+1}`);
+      }
+      answer=parseInt(document.getElementById('edit-q-answer').value);
+      if(isNaN(answer))answer=0;
+    }else{
+      answer=document.getElementById('edit-q-answer').value==='true';
+    }
+    
+    // Update in memory
+    let allQs=[...TRAINING_QUESTIONS,...TEST_QUESTIONS];
+    const idx=allQs.findIndex(x=>x.id===id);
+    if(idx===-1){showToast('⚠️ السؤال غير موجود','error');return}
+    
+    allQs[idx]={...allQs[idx],q:text,type,options,answer,lessonId:scope==='training'?lessonId:undefined};
+    
+    // Save back - we'll use a custom storage for custom questions
+    let customQs=getState('customQuestions',[]);
+    const cidx=customQs.findIndex(x=>x.id===id);
+    if(cidx>=0)customQs[cidx]=allQs[idx];
+    else customQs.push(allQs[idx]);
+    setState('customQuestions',customQs);
+    
+    closeModal();
+    showToast('✅ تم حفظ التعديل','success');
+    switchAdminSection('questions');
+  }catch(e){showToast('⚠️ حدث خطأ: '+e.message,'error')}
+}
+
+function deleteQuestion(id){
+  showModal(`
+    <h3>🗑️ حذف السؤال</h3>
+    <p style="margin:15px 0">هل أنت متأكد من حذف هذا السؤال؟</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">❌ إلغاء</button>
+      <button class="btn btn-danger" onclick="confirmDeleteQuestion('${id}')">🗑️ حذف</button>
+    </div>
+  `);
+}
+
+function confirmDeleteQuestion(id){
+  try{
+    let customQs=getState('customQuestions',[]);
+    const filtered=customQs.filter(x=>x.id!==id);
+    setState('customQuestions',filtered);
+    closeModal();
+    showToast('✅ تم حذف السؤال','success');
+    switchAdminSection('questions');
+  }catch(e){showToast('⚠️ حدث خطأ','error')}
+}
+
+function showAddQuestionForm(){
+  const newId='q_custom_'+Date.now();
+  showModal(`
+    <h3>➕ إضافة سؤال جديد</h3>
+    <div class="form-group">
+      <label>نص السؤال</label>
+      <textarea class="form-control" id="add-q-text" rows="2" placeholder="أدخل نص السؤال"></textarea>
+    </div>
+    <div class="form-group">
+      <label>النوع</label>
+      <select class="form-control" id="add-q-type" onchange="toggleAddOptions()">
+        <option value="mcq">اختيار من متعدد</option>
+        <option value="tf">صح/خطأ</option>
+      </select>
+    </div>
+    <div id="add-options-area">
+      <div class="form-group"><label>الخيار 1</label><input type="text" class="form-control" id="add-opt-0" placeholder="الخيار الأول"></div>
+      <div class="form-group"><label>الخيار 2</label><input type="text" class="form-control" id="add-opt-1" placeholder="الخيار الثاني"></div>
+      <div class="form-group"><label>الخيار 3</label><input type="text" class="form-control" id="add-opt-2" placeholder="الخيار الثالث"></div>
+      <div class="form-group"><label>الخيار 4</label><input type="text" class="form-control" id="add-opt-3" placeholder="الخيار الرابع"></div>
+    </div>
+    <div class="form-group">
+      <label>الإجابة الصحيحة</label>
+      <select class="form-control" id="add-q-answer">
+        <option value="0">الخيار 1</option><option value="1">الخيار 2</option><option value="2">الخيار 3</option><option value="3">الخيار 4</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>النوع (تدريبي/اختبار)</label>
+      <select class="form-control" id="add-q-scope" onchange="toggleAddLesson()">
+        <option value="training">تدريبي</option>
+        <option value="test">اختبار</option>
+      </select>
+    </div>
+    <div id="add-lesson-area">
+      <div class="form-group">
+        <label>الدرس</label>
+        <select class="form-control" id="add-q-lesson">${LESSONS.map(l=>`<option value="${l.id}">${l.title}</option>`).join('')}</select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">❌ إلغاء</button>
+      <button class="btn btn-success" onclick="saveNewQuestion('${newId}')">💾 إضافة</button>
+    </div>
+  `);
+}
+
+function toggleAddOptions(){
+  const type=document.getElementById('add-q-type').value;
+  document.getElementById('add-options-area').style.display=type==='mcq'?'block':'none';
+  const ans=document.getElementById('add-q-answer');
+  if(type==='tf'){
+    ans.innerHTML='<option value="true">✅ صح</option><option value="false">❌ خطأ</option>';
+  }else{
+    ans.innerHTML='<option value="0">الخيار 1</option><option value="1">الخيار 2</option><option value="2">الخيار 3</option><option value="3">الخيار 4</option>';
+  }
+}
+function toggleAddLesson(){
+  const scope=document.getElementById('add-q-scope').value;
+  document.getElementById('add-lesson-area').style.display=scope==='training'?'block':'none';
+}
+
+function saveNewQuestion(id){
+  try{
+    const text=document.getElementById('add-q-text').value.trim();
+    if(!text){showToast('⚠️ الرجاء إدخال نص السؤال','error');return}
+    const type=document.getElementById('add-q-type').value;
+    const scope=document.getElementById('add-q-scope').value;
+    const lessonId=document.getElementById('add-q-lesson')?parseInt(document.getElementById('add-q-lesson').value):null;
+    let answer,options=[];
+    if(type==='mcq'){
+      for(let i=0;i<4;i++){
+        const opt=document.getElementById('add-opt-'+i);
+        if(opt)options.push(opt.value.trim()||`خيار ${i+1}`);
+      }
+      answer=parseInt(document.getElementById('add-q-answer').value);
+      if(isNaN(answer))answer=0;
+    }else{
+      answer=document.getElementById('add-q-answer').value==='true';
+    }
+    const newQ={id,type,q:text,options,answer,lessonId:scope==='training'?lessonId:undefined};
+    let customQs=getState('customQuestions',[]);
+    customQs.push(newQ);
+    setState('customQuestions',customQs);
+    closeModal();
+    showToast('✅ تم إضافة السؤال','success');
+    switchAdminSection('questions');
+  }catch(e){showToast('⚠️ حدث خطأ: '+e.message,'error')}
+}
+
+function renderAdminLessons(container){
+  let html=`<h4 style="margin-bottom:10px">📚 إدارة الدروس</h4>`;
+  LESSONS.forEach(l=>{
+    html+=`
+      <div class="card" style="padding:14px;margin-bottom:10px">
+        <div class="flex-between flex-wrap gap-5">
+          <div><strong>${l.title}</strong><p style="font-size:12px;color:var(--text-light)">${l.desc}</p></div>
+          <button class="btn btn-outline btn-sm" onclick="editLesson(${l.id})">✏️ تعديل</button>
+        </div>
+      </div>`;
+  });
+  container.innerHTML=html;
+}
+
+function editLesson(id){
+  const l=LESSONS.find(x=>x.id===id);
+  if(!l)return;
+  showModal(`
+    <h3>✏️ تعديل الدرس: ${l.title}</h3>
+    <div class="form-group">
+      <label>الوصف</label>
+      <textarea class="form-control" id="edit-lesson-desc" rows="2">${l.desc.replace(/"/g,'&quot;')}</textarea>
+    </div>
+    <div class="form-group">
+      <label>الأهداف (سطر واحد لكل هدف)</label>
+      <textarea class="form-control" id="edit-lesson-objs" rows="4">${l.objectives.join('\n')}</textarea>
+    </div>
+    <div class="form-group">
+      <label>القواعد (سطر واحد لكل قاعدة)</label>
+      <textarea class="form-control" id="edit-lesson-rules" rows="3">${l.rules.join('\n')}</textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">❌ إلغاء</button>
+      <button class="btn btn-primary" onclick="saveLessonEdit(${id})">💾 حفظ</button>
+    </div>
+  `);
+}
+
+function saveLessonEdit(id){
+  try{
+    const l=LESSONS.find(x=>x.id===id);
+    if(!l)return;
+    const desc=document.getElementById('edit-lesson-desc').value.trim();
+    const objs=document.getElementById('edit-lesson-objs').value.split('\n').filter(s=>s.trim());
+    const rules=document.getElementById('edit-lesson-rules').value.split('\n').filter(s=>s.trim());
+    if(!desc){showToast('⚠️ الرجاء إدخال الوصف','error');return}
+    if(objs.length<1){showToast('⚠️ الرجاء إدخال هدف واحد على الأقل','error');return}
+    l.desc=desc;
+    l.objectives=objs;
+    l.rules=rules;
+    
+    // Save custom lesson data
+    let customLessons=getState('customLessons',[]);
+    const idx=customLessons.findIndex(x=>x.id===id);
+    const data={id,desc,objectives:objs,rules};
+    if(idx>=0)customLessons[idx]=data;
+    else customLessons.push(data);
+    setState('customLessons',customLessons);
+    
+    closeModal();
+    showToast('✅ تم حفظ التعديلات','success');
+    renderAdminLessons(document.getElementById('admin-sections'));
+  }catch(e){showToast('⚠️ حدث خطأ: '+e.message,'error')}
+}
+
+function renderAdminSettings(container){
+  const threshold=getCertThreshold();
+  container.innerHTML=`
+    <div class="card" style="max-width:500px">
+      <h4 style="margin-bottom:15px">⚙️ الإعدادات</h4>
+      <div class="form-group">
+        <label>🔢 نسبة النجاح في الاختبار (%)</label>
+        <input type="number" class="form-control" id="settings-threshold" value="${threshold}" min="1" max="100">
+      </div>
+      <div class="form-group">
+        <label>🔑 تغيير كلمة مرور الإدارة</label>
+        <input type="password" class="form-control" id="settings-new-password" placeholder="كلمة المرور الجديدة">
+      </div>
+      <div class="form-group">
+        <label>🔑 تأكيد كلمة المرور الجديدة</label>
+        <input type="password" class="form-control" id="settings-confirm-password" placeholder="تأكيد كلمة المرور">
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+    </div>`;
+}
+
+function saveSettings(){
+  try{
+    const threshold=parseInt(document.getElementById('settings-threshold').value);
+    if(isNaN(threshold)||threshold<1||threshold>100){showToast('⚠️ الرجاء إدخال نسبة صحيحة (1-100)','error');return}
+    setState('certThreshold',threshold);
+    
+    const newPw=document.getElementById('settings-new-password').value;
+    const confirmPw=document.getElementById('settings-confirm-password').value;
+    if(newPw){
+      if(newPw.length<4){showToast('⚠️ كلمة المرور يجب أن تكون 4 أحرف على الأقل','error');return}
+      if(newPw!==confirmPw){showToast('⚠️ كلمة المرور غير متطابقة','error');return}
+      setState('adminPassword',newPw);
+      document.getElementById('settings-new-password').value='';
+      document.getElementById('settings-confirm-password').value='';
+    }
+    showToast('✅ تم حفظ الإعدادات','success');
+  }catch(e){showToast('⚠️ حدث خطأ: '+e.message,'error')}
+}
+
+function renderAdminExport(container){
+  container.innerHTML=`
+    <h4 style="margin-bottom:10px">📤 تصدير البيانات</h4>
+    <div class="grid-2">
+      <div class="card" style="cursor:pointer;text-align:center" onclick="exportCSV('students')">
+        <div style="font-size:36px;margin-bottom:8px">👤</div>
+        <h4>تصدير الطلاب</h4>
+        <p style="font-size:12px;color:var(--text-light)">قائمة الطلاب ونقاطهم</p>
+      </div>
+      <div class="card" style="cursor:pointer;text-align:center" onclick="exportCSV('results')">
+        <div style="font-size:36px;margin-bottom:8px">📊</div>
+        <h4>تصدير النتائج</h4>
+        <p style="font-size:12px;color:var(--text-light)">نتائج الاختبارات</p>
+      </div>
+      <div class="card" style="cursor:pointer;text-align:center" onclick="exportCSV('wrong')">
+        <div style="font-size:36px;margin-bottom:8px">❌</div>
+        <h4>تصدير الأخطاء</h4>
+        <p style="font-size:12px;color:var(--text-light)">تحليل الأخطاء</p>
+      </div>
+      <div class="card" style="cursor:pointer;text-align:center" onclick="exportCSV('certificates')">
+        <div style="font-size:36px;margin-bottom:8px">📜</div>
+        <h4>تصدير الشهادات</h4>
+        <p style="font-size:12px;color:var(--text-light)">الشهادات المصدرة</p>
+      </div>
+    </div>`;
+}
+
+function exportCSV(type){
+  try{
+    let csv='',filename='';
+    const bom='\uFEFF';
+    
+    if(type==='students'){
+      const allStudents=getState('allStudents',{});
+      const list=Object.values(allStudents);
+      csv='الاسم,نقاط XP,المستوى,النتيجة\n';
+      list.forEach(s=>{
+        const lvl=LEVELS[calcLevel(s.xp)-1].name;
+        csv+=`${s.name},${s.xp},${lvl},${s.score||''}\n`;
+      });
+      filename='students.csv';
+    }else if(type==='results'){
+      const result=getTestResult();
+      csv='الطالب,التاريخ,الدرجة,الصحيح,الخطأ,الوقت,الحالة\n';
+      if(result){
+        const tm=Math.floor(result.timeSpent/60)+':'+String(result.timeSpent%60).padStart(2,'0');
+        csv+=`${getStudent()},${new Date(result.date).toLocaleDateString('ar-EG')},${result.score}%,${result.correct},${result.total-result.correct},${tm},${result.passed?'ناجح':'راسب'}\n`;
+      }
+      filename='results.csv';
+    }else if(type==='wrong'){
+      const wrong=getState('wrongAnswers',[]);
+      csv='السؤال,الإجابة الصحيحة,إجابة الطالب,الطالب,التاريخ\n';
+      wrong.forEach(w=>{
+        csv+=`${w.question},${w.correctAnswer},${w.userAnswer},${w.student},${new Date(w.date).toLocaleDateString('ar-EG')}\n`;
+      });
+      filename='wrong_answers.csv';
+    }else if(type==='certificates'){
+      const cert=getState('certificate',null);
+      csv='الطالب,الدورة,الدرجة,التقدير,رقم الشهادة,التاريخ\n';
+      if(cert){
+        csv+=`${cert.student},${cert.course},${cert.score}%,${cert.grade},${cert.number},${cert.date}\n`;
+      }
+      filename='certificates.csv';
+    }
+    
+    const blob=new Blob([bom+csv],{type:'text/csv;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=filename;
+    document.body.appendChild(a);a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('✅ تم تصدير الملف','success');
+  }catch(e){showToast('⚠️ حدث خطأ: '+e.message,'error')}
+}
+
+// ======================== INIT ========================
+(function init(){
+  // Check if returning student
+  const name=getStudent();
+  if(name){
+    document.getElementById('student-name-input').value=name;
+    updateHeader();
+  }
+  
+  // Load custom questions into arrays
+  try{
+    const customQs=getState('customQuestions',[]);
+    customQs.forEach(q=>{
+      if(q.id.startsWith('t')&&!TRAINING_QUESTIONS.find(x=>x.id===q.id)){
+        TRAINING_QUESTIONS.push(q);
+      }else if(!q.id.startsWith('t')&&!TEST_QUESTIONS.find(x=>x.id===q.id)){
+        TEST_QUESTIONS.push(q);
+      }
+    });
+  }catch(e){console.error('Error loading custom Qs',e)}
+  
+  // Load custom lesson data
+  try{
+    const customLessons=getState('customLessons',[]);
+    customLessons.forEach(d=>{
+      const l=LESSONS.find(x=>x.id===d.id);
+      if(l){l.desc=d.desc;l.objectives=d.objectives;l.rules=d.rules}
+    });
+  }catch(e){console.error('Error loading custom lessons',e)}
+  
+  // Update XP display
+  checkAchievements();
+})();
 </script>
 </body>
 </html>
